@@ -55,3 +55,39 @@ test("preview serve assets e HTML reais; preserva SSR, redirect, 404 e POST", as
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+import { startOriginalityPreview } from "./lib/originality-preview.mjs";
+
+test("originalidade usa o layout dist/client + dist/server, com HTTP real e porta isolada", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "originality-preview-"));
+  let preview;
+  try {
+    await mkdir(path.join(dir, "client"), { recursive: true });
+    await mkdir(path.join(dir, "server"), { recursive: true });
+    await writeFile(path.join(dir, "client/index.html"), "<main>Home prerenderizada</main>");
+    await writeFile(path.join(dir, "server/index.mjs"), `export default {fetch(req) {
+      return new URL(req.url).pathname === "/artigo"
+        ? new Response("<main>Corpo SSR</main>")
+        : new Response("Não encontrado", {status: 404});
+    }}`);
+    preview = await startOriginalityPreview(dir);
+    assert.match(preview.base, /^http:\/\/127\.0\.0\.1:\d+$/);
+    assert.match(await (await fetch(preview.base + "/")).text(), /Home prerenderizada/);
+    assert.match(await (await fetch(preview.base + "/artigo")).text(), /Corpo SSR/);
+    assert.equal((await fetch(preview.base + "/ausente")).status, 404);
+  } finally {
+    await preview?.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("originalidade falha quando o preview não serve a home", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "originality-preview-failure-"));
+  try {
+    await mkdir(path.join(dir, "server"), { recursive: true });
+    await writeFile(path.join(dir, "server/index.mjs"), 'export default {fetch() { return new Response("not found", {status: 404}) }}');
+    await assert.rejects(startOriginalityPreview(dir), /HTTP 404/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
