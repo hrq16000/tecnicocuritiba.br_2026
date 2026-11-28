@@ -88,8 +88,17 @@
     },
     "src/routes/marcas.$slug.tsx": {
       "before": "42a634b2b0211ffbb19926c74bfc2cfd",
-      "after": "5d81b9e3471ce7740cde98ffd2ef532c",
-      "note": "Metadados SSR específicos adicionados; política noindex preservada."
+      "after": "ac6e508fa0e38673d6d1ed33ef6f695b",
+      "note": "Metadados SSR específicos adicionados; política noindex preservada.",
+      "revisions": [
+        {
+          "sourceCommit": "ae4e56439b343c946fda45688299c6d37ffca78a",
+          "before": "5d81b9e3471ce7740cde98ffd2ef532c",
+          "after": "ac6e508fa0e38673d6d1ed33ef6f695b",
+          "intervention": "PR-86",
+          "reason": "Carregar catálogo sob demanda, preservando metadados, política de indexação, redirects e 404. Build e 13 E2E aprovados na auditoria 46199257615; selo histórico intacto, homologação completa continua obrigatória."
+        }
+      ]
     },
     "src/routes/problemas.$slug.tsx": {
       "before": "b35d15d9c5b94927007d06e9433039cb",
@@ -128,8 +137,17 @@
     },
     "src/routes/servicos.$servico.$cidade.tsx": {
       "before": "e81544902e3ff7f8c5de8b67434baaa4",
-      "after": "c40fd5bc3651fcd87a4536a639a38903",
-      "note": "Título e descrição específicos para serviço/cidade no fallback dinâmico."
+      "after": "f0e17ce3b8aab5cfb8a45573754c530e",
+      "note": "Título e descrição específicos para serviço/cidade no fallback dinâmico.",
+      "revisions": [
+        {
+          "sourceCommit": "ae4e56439b343c946fda45688299c6d37ffca78a",
+          "before": "c40fd5bc3651fcd87a4536a639a38903",
+          "after": "f0e17ce3b8aab5cfb8a45573754c530e",
+          "intervention": "PR-86",
+          "reason": "Carregar catálogo sob demanda, preservando metadados, política de indexação, redirects e 404. Build e 13 E2E aprovados na auditoria 46199257615; selo histórico intacto, homologação completa continua obrigatória."
+        }
+      ]
     },
     "src/routes/servicos.suporte-tecnico-empresarial.tsx": {
       "before": "1d57ac8b0f472fb5f783a76d0a5ea04d",
