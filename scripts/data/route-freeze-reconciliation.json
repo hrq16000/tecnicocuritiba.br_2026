@@ -149,6 +149,11 @@
           "reason": "Garantir robots noindex,follow e canonical já na resposta HTTP de /empresas, em paridade com PageSEO após hidratação. Nenhuma nova URL indexável, CTA ou conteúdo público alterado."
         }
       ]
+    },
+    "src/routes/blog.$slug.tsx": {
+      "before": "5f10256448b6d02775b58eab78791846",
+      "after": "3636565f59d71d473535e6cabaf327c1",
+      "note": "PR-86 · 28/11/2026 · CI 46168821377: 20 aliases históricos do blog retornavam 404 antes da resolução da matriz canônica. Redirecionamento 301 apenas para destinos declarados em redirectMatrix.ts, mantendo a query de origem, o fail-closed editorial para todos os slugs desconhecidos e a metadata dos artigos já aprovados. Nenhuma nova página indexável, conteúdo, preço ou regra editorial. Selo histórico intacto; revisão do novo HEAD depende do CI e QA."
     }
   }
 }

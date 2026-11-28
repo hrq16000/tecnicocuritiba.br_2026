@@ -64,6 +64,22 @@ test.describe("canônicos e alias PF/PJ", () => {
     });
   }
 
+  test("aliases editoriais conhecidos retornam 301 sem expor rascunhos", async ({ request }) => {
+    for (const [from, to] of [
+      ["/blog/erros-comuns-upgrade-computador", "/servicos/upgrade-ssd-ram"],
+      ["/blog/como-saber-se-pc-tem-virus-malware", "/servicos/remocao-de-virus"],
+      ["/blog/notebook-superaquecendo-o-que-fazer", "/problemas/notebook-superaquecendo"],
+    ]) {
+      const response = await request.get(`${from}?origem=qa-alias`, { maxRedirects: 0 });
+      expect(response.status(), from).toBe(301);
+      const location = new URL(response.headers().location, BASE);
+      expect(location.pathname).toBe(to);
+      expect(location.search).toBe("?origem=qa-alias");
+    }
+    const unknown = await request.get("/blog/artigo-sem-aprovacao-e-sem-alias-qa", { maxRedirects: 0 });
+    expect(unknown.status()).toBe(404);
+  });
+
   test("um único H1 e um único canonical por rota comercial", async ({ page }) => {
     for (const path of SELF_CANONICAL) {
       await page.goto(path, { waitUntil: "domcontentloaded" });
