@@ -102,6 +102,15 @@ const Contato = () => {
                     </a>
                   </Button>
                 </div>
+                <div className="mt-6 space-y-3 text-left text-muted-foreground leading-relaxed">
+                  <h3 className="text-lg font-semibold text-foreground">Como preparar sua solicitação</h3>
+                  <p>
+                    Na primeira mensagem, informe se o equipamento é um computador, notebook, impressora ou outro aparelho. Se souber, inclua marca e modelo, o que aconteceu antes da falha, quando o problema começou e se aparece alguma mensagem na tela. Uma foto do erro pode ajudar, desde que não exponha senhas, documentos ou informações pessoais.
+                  </p>
+                  <p>
+                    Indique também seu bairro ou cidade e se consegue acessar o equipamento. Com essas informações, podemos orientar o próximo passo: atendimento remoto quando aplicável, visita técnica ou coleta e entrega para diagnóstico em bancada. A modalidade e a disponibilidade são combinadas na triagem. Antes de autorizar a execução, confirme o escopo, as condições e o valor apresentado.
+                  </p>
+                </div>
             </div>
           </div>
         </section>
