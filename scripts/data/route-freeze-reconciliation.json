@@ -154,6 +154,21 @@
       "before": "5f10256448b6d02775b58eab78791846",
       "after": "3636565f59d71d473535e6cabaf327c1",
       "note": "PR-86 · 28/11/2026 · CI 46168821377: 20 aliases históricos do blog retornavam 404 antes da resolução da matriz canônica. Redirecionamento 301 apenas para destinos declarados em redirectMatrix.ts, mantendo a query de origem, o fail-closed editorial para todos os slugs desconhecidos e a metadata dos artigos já aprovados. Nenhuma nova página indexável, conteúdo, preço ou regra editorial. Selo histórico intacto; revisão do novo HEAD depende do CI e QA."
+    },
+    "src/routes/seja-parceiro.tsx": {
+      "before": "5ab61cee81abced3b9c0fadb2bcc69f2",
+      "after": "18d3c2eae08a4a81aa3c4863a68c860a",
+      "note": "PR-86 · 28/11/2026 · CI 46174202814: restauração pontual de metadata SSR em paridade com a rota existente; canonical para o destino existente da matriz, sem mudança de política de indexação ou conteúdo. Selo histórico intacto; validação pelo CI automático."
+    },
+    "src/routes/politica-de-privacidade.tsx": {
+      "before": "8590e083bd11dcf71bfbbd1b19a277fd",
+      "after": "6d8b75fd4c43471a484dc4525cb3451a",
+      "note": "PR-86 · 28/11/2026 · CI 46174202814: restauração pontual de metadata SSR em paridade com a rota existente; canonical para o destino existente da matriz, sem mudança de política de indexação ou conteúdo. Selo histórico intacto; validação pelo CI automático."
+    },
+    "src/routes/precos-e-politicas.tsx": {
+      "before": "d69879768333d57fd3b1f3abe6a90722",
+      "after": "778f7982ce382bd47bf2a15c95c6c5ad",
+      "note": "PR-86 · 28/11/2026 · CI 46174202814: restauração pontual de metadata SSR em paridade com a rota existente; WebPage desta página, sem reuso da entidade Home; preços, termos e bloco gerado preservados. Selo histórico intacto; validação pelo CI automático."
     }
   }
 }

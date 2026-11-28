@@ -80,6 +80,28 @@ test.describe("canônicos e alias PF/PJ", () => {
     expect(unknown.status()).toBe(404);
   });
 
+  test("destinos dos aliases institucionais têm canonical no HTML SSR", async ({ request }) => {
+    for (const [path, target] of [
+      ["/blog/preciso-de-um-plataforma-prestadores", "/seja-parceiro"],
+      ["/blog/como-cadastrar-preciso-de-um", "/seja-parceiro"],
+      ["/blog/preciso-de-um-todos-os-ramos", "/seja-parceiro"],
+      ["/blog/preciso-de-um-vagas-oportunidades", "/seja-parceiro"],
+      ["/privacidade", "/politica-de-privacidade"],
+    ]) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      const html = await response.text();
+      const canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/gi) ?? [];
+      expect(canonical, path).toHaveLength(1);
+      expect(canonical[0]).toContain(`href="${BASE}${target}"`);
+    }
+    const price = await request.get("/precos-e-politicas");
+    expect(price.status()).toBe(200);
+    const html = await price.text();
+    expect(html).toContain('"@type":"WebPage"');
+    expect(html).toContain(`"@id":"${BASE}/precos-e-politicas#webpage"`);
+  });
+
   test("um único H1 e um único canonical por rota comercial", async ({ page }) => {
     for (const path of SELF_CANONICAL) {
       await page.goto(path, { waitUntil: "domcontentloaded" });
