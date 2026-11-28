@@ -71,3 +71,28 @@ test("procedimento preserva SSR, canonical e conteúdo após hidratar", async ({
 test("procedimento inexistente continua 404 HTTP", async ({ request }) => {
   expect((await request.get("/procedimentos/sem-cadastro-regressao72", { maxRedirects: 0 })).status()).toBe(404);
 });
+
+// Catálogos pesados são carregados pela rota, sem mudar status ou head SSR.
+test("marca válida mantém head SSR e marca inválida responde 404", async ({ request }) => {
+  const path = "/marcas/dell";
+  const response = await request.get(path);
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain("Assistência Técnica Dell em Curitiba | Conserto e Manutenção");
+  expect(html).toContain('href="https://tecnico.curitiba.br' + path + '"');
+  expect(html).toMatch(/<meta[^>]+name="robots"[^>]+content="noindex, follow"/);
+  expect((await request.get("/marcas/sem-cadastro-regressao72", { maxRedirects: 0 })).status()).toBe(404);
+});
+
+test("serviço local curado mantém head SSR, redirect e 404", async ({ request }) => {
+  const path = "/servicos/upgrade-ssd-memoria/reboucas";
+  const response = await request.get(path);
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain("Upgrade de SSD e Memória — Rebouças, Curitiba");
+  expect(html).toContain('href="https://tecnico.curitiba.br' + path + '"');
+  const consolidated = await request.get("/servicos/conserto-pc-notebook/agua-verde", { maxRedirects: 0 });
+  expect(consolidated.status()).toBe(301);
+  expect(consolidated.headers()["location"]).toMatch(/\/servicos\/manutencao-de-computador$/);
+  expect((await request.get("/servicos/sem-cadastro-regressao72/sem-cadastro-regressao72", { maxRedirects: 0 })).status()).toBe(404);
+});
