@@ -29,6 +29,11 @@ const PUBLICO_NAO_CURADO = [
   "src/routes/api/",
   // Registro de cobertura/backlog de bairros baseline (não renderiza URL curada).
   "src/lib/bairrosBaseline.ts",
+  // 404, aliases/redirects e landing B2B noindex não integram o universo curado.
+  "src/lib/redirectMatrix.ts",
+  "src/pages/NotFound.tsx",
+  "src/pages/Empresas.tsx",
+  "src/routes/empresas.tsx",
 ];
 
 const ADMIN = [

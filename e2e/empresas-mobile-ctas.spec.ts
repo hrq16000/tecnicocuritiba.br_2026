@@ -48,7 +48,7 @@ test("diagnostic: identifies the largest contentful paint candidate", async ({ p
           tag: element?.tagName ?? null,
           id: element?.id ?? null,
           className: typeof element?.className === "string" ? element.className : null,
-          text: element?.textContent?.trim().replace(/\\s+/g, " ").slice(0, 140) ?? null,
+          text: element?.textContent?.trim().replace(/\s+/g, " ").slice(0, 140) ?? null,
           position: element ? getComputedStyle(element).position : null,
           rect: rect
             ? { width: Math.round(rect.width), height: Math.round(rect.height), top: Math.round(rect.top) }

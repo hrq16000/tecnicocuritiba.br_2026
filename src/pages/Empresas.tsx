@@ -158,9 +158,9 @@ const Empresas = () => {
               <h1 className="text-3xl md:text-4xl font-heading font-bold text-primary mt-4 mb-4">
                 Atendimento empresarial de TI em Curitiba
               </h1>
-              <p className="text-muted-foreground text-lg mb-6">
-                Descreva a situação da sua empresa em um formulário curto. A triagem continua pelo
-                WhatsApp com escopo e condições definidos antes de qualquer execução.
+              <p className="text-muted-foreground text-base leading-relaxed mb-6 sm:text-lg">
+                Conte o que sua empresa precisa. A triagem segue pelo WhatsApp, com escopo e condições
+                definidos antes da execução.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button

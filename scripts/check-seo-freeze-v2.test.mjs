@@ -19,10 +19,34 @@ test("classifica observabilidade, integrações autenticadas e testes fora do HT
   assert.equal(classificarArquivo("src/lib/mcp/__tests__/mcp-auth-audit.test.ts"), "CI_CHANGE");
   assert.equal(classificarArquivo("src/lib/funnelAnalytics.test.ts"), "CI_CHANGE");
   assert.equal(classificarArquivo("src/lib/precosConfig.ts"), "PUBLIC_CHANGE");
+  assert.equal(classificarArquivo("src/lib/redirectMatrix.ts"), "NON_CURATED_PUBLIC_CHANGE");
+  assert.equal(classificarArquivo("src/pages/NotFound.tsx"), "NON_CURATED_PUBLIC_CHANGE");
+  assert.equal(classificarArquivo("src/pages/Empresas.tsx"), "NON_CURATED_PUBLIC_CHANGE");
+  assert.equal(classificarArquivo("src/routes/empresas.tsx"), "NON_CURATED_PUBLIC_CHANGE");
   assert.equal(classificarArquivo("public/reports/faq-parity-page.html"), "PUBLIC_CHANGE");
   assert.equal(classificarArquivo("src/components/LocalFAQSection.tsx"), "PUBLIC_CHANGE");
   assert.equal(classificarArquivo("src/__tests__/equipmentIcons.test.ts"), "CI_CHANGE");
   assert.equal(classificarArquivo("src/__tests__/localidade-filter.test.ts"), "CI_CHANGE");
+});
+
+test("aliases e páginas noindex permanecem fora do universo SEO curado", () => {
+  const freeze = JSON.parse(readFileSync("public/freeze-v2.json", "utf8"));
+  const curated = new Set(freeze.urls.map((item) => item.path));
+
+  const redirectsSource = readFileSync("src/lib/redirectMatrix.ts", "utf8");
+  const redirectSources = [...redirectsSource.matchAll(/\{\s*from:\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(
+    redirectSources.filter((route) => curated.has(route)),
+    [],
+    "nenhuma URL curada pode virar origem de redirect",
+  );
+
+  const empresaRoute = readFileSync("src/routes/empresas.tsx", "utf8");
+  assert.match(empresaRoute, /noindex:\s*true/);
+  assert.equal(curated.has("/empresas"), false);
+
+  const notFound = readFileSync("src/pages/NotFound.tsx", "utf8");
+  assert.match(notFound, /robots\.setAttribute\("content", "noindex, nofollow"\)/);
 });
 
 test("mantém bloqueio e registra todos os drifts públicos com hashes, sem truncar relatório", () => {
