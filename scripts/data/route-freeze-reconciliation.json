@@ -216,7 +216,7 @@
     },
     "src/components/WhatsAppFunnel.tsx": {
       "before": "f8ed697875ff3c3dcb3d308e5e00b20a",
-      "after": "92344058507711b829328ca48d051a80",
+      "after": "3c46764f948c56b0d50d4b828bad148b",
       "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Escape fecha apenas as sugestões; imports explícitos de ícones mantêm catálogo e fallback, sem alterar preços, analytics, consentimento ou envio. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
       "review": {
         "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
@@ -224,7 +224,16 @@
         "ciRun": 46222474218,
         "lighthouseRun": 46222474215,
         "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD."
-      }
+      },
+      "revisions": [
+        {
+          "sourceCommit": "3ffc1f4ca777afbcee168e1d854c90d58754eb4e",
+          "before": "92344058507711b829328ca48d051a80",
+          "after": "3c46764f948c56b0d50d4b828bad148b",
+          "intervention": "PR-86",
+          "reason": "Revisão exata do delta: preservar timer pendente durante cliques repetidos e liberar referência ao completar; regressão reproduzida antes, 3/3 E2E após (390/768/1440), TypeScript e build aprovados. Sem mudança de conteúdo, SEO, catálogo, consentimento ou envio; freeze global e LCP ainda exigem validação CI."
+        }
+      ]
     },
     "src/components/funnel/equipmentIcons.ts": {
       "beforeState": "ABSENT_AT_FREEZE",

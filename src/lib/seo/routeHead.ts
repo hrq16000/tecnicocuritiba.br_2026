@@ -12,7 +12,7 @@
 import { buildLocalBusinessSchema } from "@/lib/localBusinessJsonLd";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/organizationJsonLd";
 import { HOME_FAQS, HOME_SERVICES } from "@/lib/home/homeContent";
-import { CIDADES } from "@/lib/cidadesData";
+import { CIDADES_FAQS } from "@/lib/cidadesFaqs";
 import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
 
 export interface RouteFaq {
@@ -143,8 +143,8 @@ export function seoHead({
   const citySlug = path.startsWith("/tecnico-informatica-")
     ? path.slice("/tecnico-informatica-".length)
     : undefined;
-  const cityFaqs = citySlug && CIDADES[citySlug]
-    ? CIDADES[citySlug].faqs
+  const cityFaqs = citySlug && Object.prototype.hasOwnProperty.call(CIDADES_FAQS, citySlug)
+    ? CIDADES_FAQS[citySlug]
     : undefined;
   const faqItems =
     faq?.length
