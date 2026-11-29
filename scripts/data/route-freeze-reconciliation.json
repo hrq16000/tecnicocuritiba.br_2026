@@ -314,6 +314,103 @@
         "ciRun": 46233513088,
         "qa": "682/682 Vitest, build compilado, originalidade 130/130 (0 bloqueios, 0 pares acima do teto), coortes 91/29/10. Freeze global e LCP continuam em HOLD."
       }
+    },
+    "src/components/BlocoInteligencia.tsx": {
+      "before": "ed4e6a08e33b240a105f39ffd50ee489",
+      "after": "5a7fdd4c09082f1f7481adad0ccf6812",
+      "note": "PR-86 · revisão individual 29/11/2026. Substituição semântica div→figure e crédito da foto existente; dimensões, texto e links preservados. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/EeatProofsSection.tsx": {
+      "before": "81e148afcda4b0869eb127650876badf",
+      "after": "ddb3a82dd63fb8d9202a0c75c7d8126d",
+      "note": "PR-86 · revisão individual 29/11/2026. Ajuste de descrição padrão para compromisso verificável, sem nota, depoimento, novo claim ou alteração operacional. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/LicensedPhotoCaption.tsx": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "4cf46eba29bdb65371168088a4b97987",
+      "note": "PR-86 · revisão individual 29/11/2026. Novo figcaption compartilhado; crédito somente para hosts licenciados exatos, preserva legenda opcional, links de licença com noopener/noreferrer; utiliza contrato existente. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD.",
+        "absence": "Ausente no selo e na main exata; before omitido deliberadamente."
+      }
+    },
+    "src/components/PageHero.tsx": {
+      "before": "c9723b1568f41239f0a81c079d5414b5",
+      "after": "1e915a020581754c7dcc12067f18c002",
+      "note": "PR-86 · revisão individual 29/11/2026. Agrupa foto existente em figure e acrescenta crédito; hero, CTA, preço, alt e imagem intactos. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/RealImageSection.tsx": {
+      "before": "e798d7129118cd8e696e6cb8c388d4f8",
+      "after": "b9991de7f5befa1454d4e5f6806ed5ad",
+      "note": "PR-86 · revisão individual 29/11/2026. Reutiliza legenda e crédito em todas as figuras; mantém fotos, textos de legenda, tamanhos e lazy loading existentes. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/DiagnosticoTecnico.tsx": {
+      "before": "58680d591005883e052cf55445fe1590",
+      "after": "597646da8bb421c619d6e4fc2745dcba",
+      "note": "PR-86 · revisão individual 29/11/2026. Apenas figure e crédito da foto existente; sem alteração do conteúdo, CTA ou preço. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/EquipamentosAtendidos.tsx": {
+      "before": "5a8234ca59d068baa1429fa9516da347",
+      "after": "34e6cb2cce8368fb30f74e91ac6dd01c",
+      "note": "PR-86 · revisão individual 29/11/2026. Apenas figure e crédito da foto existente; catálogo, CTA e preços intactos. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/QuandoNaoCompensa.tsx": {
+      "before": "d060a7736a4559c2846e29f9e3c4f123",
+      "after": "152ef69798191467cb66b765bcf9c9a1",
+      "note": "PR-86 · revisão individual 29/11/2026. Apenas figure e crédito da foto existente; critérios, conteúdo e CTA intactos. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
     }
   }
 }
