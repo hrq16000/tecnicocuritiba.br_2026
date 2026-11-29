@@ -137,7 +137,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preload", as: "image", href: "/logo.webp", type: "image/webp", fetchPriority: "high" },
+      {
+        rel: "preload",
+        as: "image",
+        href: "/logo.webp",
+        imageSrcSet: "/logo-384.webp 384w, /logo.webp 640w",
+        imageSizes: "(min-width: 768px) 240px, (min-width: 640px) 206px, 189px",
+        type: "image/webp",
+        fetchPriority: "high",
+      },
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://www.google-analytics.com" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

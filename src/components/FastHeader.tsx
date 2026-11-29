@@ -141,6 +141,8 @@ export const FastHeader = () => {
           <img loading="eager"
             alt="Técnico em Curitiba — assistência técnica em informática"
             src="/logo.webp"
+            srcSet="/logo-384.webp 384w, /logo.webp 640w"
+            sizes="(min-width: 768px) 240px, (min-width: 640px) 206px, 189px"
             width="304"
             height="71"
             decoding="sync"
