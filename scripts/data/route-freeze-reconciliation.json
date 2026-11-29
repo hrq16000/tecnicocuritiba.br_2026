@@ -4,7 +4,7 @@
   "reviewedSourceCommit": "6ef7ab4567de0920ec918c8c834635ec64a96f66",
   "comparisonBase": "07d3b0da0773047c0581328c725c2995bb35971b",
   "reviewedAt": "2026-10-27",
-  "scope": "Reconciliação das 12 rotas alteradas no histórico após o freeze. O selo histórico permanece intacto; hashes futuros diferentes continuam bloqueados. Revisões aprovadas de metadata mantêm a cadeia de hashes e o motivo da intervenção.",
+  "scope": "Reconciliação das 12 rotas alteradas no histórico após o freeze. O selo histórico permanece intacto; hashes futuros diferentes continuam bloqueados. Revisões aprovadas de metadata mantêm a cadeia de hashes e o motivo da intervenção. Revisão individual pós-janela de quatro arquivos do seletor/funil na PR #86: apenas hashes comprovados, sem reclassificação de coorte ou aprovação de publicação. Não se aplica aos demais drifts.",
   "files": {
     "src/routes/__root.tsx": {
       "before": "67cde857336531ad4af5aa038bab6541",
@@ -201,6 +201,56 @@
       "before": "d69879768333d57fd3b1f3abe6a90722",
       "after": "778f7982ce382bd47bf2a15c95c6c5ad",
       "note": "PR-86 · 28/11/2026 · CI 46174202814: restauração pontual de metadata SSR em paridade com a rota existente; WebPage desta página, sem reuso da entidade Home; preços, termos e bloco gerado preservados. Selo histórico intacto; validação pelo CI automático."
+    },
+    "src/components/funnel/LocalidadeInput.tsx": {
+      "before": "417f593c271711fa4a9ad55510eb28e1",
+      "after": "512d3593b527213c5f0fd2fef66b23df",
+      "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Busca manual com sugestões de catálogo, acentos, teclado e foco; mantém campo livre, CEP, rótulo canônico e contexto confirmado. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
+      "review": {
+        "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
+        "freezeArtifact": 15294867551,
+        "ciRun": 46222474218,
+        "lighthouseRun": 46222474215,
+        "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD."
+      }
+    },
+    "src/components/WhatsAppFunnel.tsx": {
+      "before": "f8ed697875ff3c3dcb3d308e5e00b20a",
+      "after": "92344058507711b829328ca48d051a80",
+      "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Escape fecha apenas as sugestões; imports explícitos de ícones mantêm catálogo e fallback, sem alterar preços, analytics, consentimento ou envio. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
+      "review": {
+        "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
+        "freezeArtifact": 15294867551,
+        "ciRun": 46222474218,
+        "lighthouseRun": 46222474215,
+        "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD."
+      }
+    },
+    "src/components/funnel/equipmentIcons.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "716dafa82c875b290fd9ce118f0d22da",
+      "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Mapeia somente os oito ícones do catálogo, com fallback HelpCircle. Testes de identidade e cobertura aprovados. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
+      "review": {
+        "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
+        "freezeArtifact": 15294867551,
+        "ciRun": 46222474218,
+        "lighthouseRun": 46222474215,
+        "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD.",
+        "absence": "Arquivo ausente no selo; before é omitido deliberadamente para a comparação exata de ausência do gate existente."
+      }
+    },
+    "src/lib/localidade-filter.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "e2efffb899afb03fc88190b572c268c2",
+      "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Ranking acento-insensível, limite de sugestões e identificação cidade/bairro/PR apenas em rótulos confirmados; nenhuma nova base. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
+      "review": {
+        "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
+        "freezeArtifact": 15294867551,
+        "ciRun": 46222474218,
+        "lighthouseRun": 46222474215,
+        "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD.",
+        "absence": "Arquivo ausente no selo; before é omitido deliberadamente para a comparação exata de ausência do gate existente."
+      }
     }
   }
 }

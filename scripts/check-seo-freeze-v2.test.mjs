@@ -59,3 +59,48 @@ test("mantém bloqueio e registra todos os drifts públicos com hashes, sem trun
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+
+test("reconciliação exata de um arquivo alterado e um adicionado não libera novos hashes, selo diferente ou outros drifts", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "freeze-reconciliation-"));
+  const write = (rel, content) => {
+    const target = path.join(root, rel);
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(target, content);
+  };
+  const run = () => spawnSync(process.execPath, [gate], { cwd: root, encoding: "utf8" });
+  const recPath = "scripts/data/route-freeze-reconciliation.json";
+  const changed = "src/components/FixtureAlterado.tsx";
+  const added = "src/components/FixtureNovo.tsx";
+  const unrelated = "src/components/FixtureIndependente.tsx";
+  try {
+    write(changed, "versão anterior");
+    const superficie = impressaoDigitalRepo(root);
+    write("public/freeze-v2.json", JSON.stringify({ selo: "fixture-seal", seladoEm: "2026-08-25T00:00:00Z", superficie }));
+    write(changed, "versão revisada");
+    write(added, "novo revisado");
+    const atual = impressaoDigitalRepo(root);
+    const rec = { freezeSelo: "fixture-seal", files: {
+      [changed]: { before: superficie[changed].hash, after: atual[changed].hash },
+      [added]: { beforeState: "ABSENT_AT_FREEZE", after: atual[added].hash },
+    } };
+    write(recPath, JSON.stringify(rec));
+    assert.equal(run().status, 0, "somente hashes e ausência exatos aprovados");
+    write(added, "outro hash");
+    assert.equal(run().status, 1, "novo hash de arquivo adicionado deve falhar");
+    write(added, "novo revisado");
+    write(changed, "outro hash");
+    assert.equal(run().status, 1, "novo hash de arquivo alterado deve falhar");
+    write(changed, "versão revisada");
+    write(unrelated, "não revisado");
+    assert.equal(run().status, 1, "arquivo sem reconciliação deve falhar");
+    rmSync(path.join(root, unrelated));
+    write(recPath, JSON.stringify({ ...rec, freezeSelo: "outro-selo" }));
+    assert.equal(run().status, 1, "reconciliação de outro selo deve falhar");
+    write(recPath, JSON.stringify(rec));
+    write("public/freeze-v2.json", JSON.stringify({ selo: "fixture-seal", seladoEm: "2026-08-25T00:00:00Z", superficie: { ...superficie, [added]: { hash: "hash-anterior", classe: "PUBLIC_CHANGE" } } }));
+    assert.equal(run().status, 1, "ausência declarada não pode liberar arquivo existente no selo");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
