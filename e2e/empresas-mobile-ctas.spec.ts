@@ -35,6 +35,22 @@ async function abrirLanding(page: Page) {
   await page.waitForTimeout(300);
 }
 
+test("mobile: conteúdo da primeira dobra não recebe animação de entrada após hidratar", async ({ page }) => {
+  await page.goto("/empresas", { waitUntil: "domcontentloaded" });
+  const heading = page.getByRole("heading", { name: "Necessidades empresariais mais comuns" });
+  await expect(heading).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  // Não basta toBeVisible: opacity:0 ainda é considerado visível pelo Playwright.
+  expect(await heading.evaluate((el) => el.closest(".anim-fade-up, .anim-fade-in, .anim-fade-soft") === null)).toBe(true);
+  expect(await heading.evaluate((el) => {
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      if (Number(getComputedStyle(node).opacity) < 1) return false;
+    }
+    return true;
+  })).toBe(true);
+  await expect(page.getByRole("heading", { name: "Rede e Wi-Fi instáveis" })).toBeVisible();
+});
+
 test("mobile: CTA de WhatsApp é tocável e não existe botão de ligar", async ({ page }) => {
   const erros: string[] = [];
   page.on("pageerror", (e) => erros.push(e.message));

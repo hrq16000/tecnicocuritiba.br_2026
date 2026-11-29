@@ -186,31 +186,30 @@ const Empresas = () => {
           </div>
         </section>
 
-        <AnimatedSection>
-          <section className="py-12 md:py-16">
-            <div className="container mx-auto">
-              <h2 className="text-2xl md:text-3xl font-heading font-bold text-primary mb-6">
-                Necessidades empresariais mais comuns
-              </h2>
-              <div className="grid md:grid-cols-3 gap-4">
-                {NECESSIDADES.map(({ icon: Icon, title, desc }) => (
-                  <article key={title} className="rounded-xl border border-border bg-card p-5">
-                    <Icon className="h-5 w-5 text-accent mb-3" aria-hidden="true" />
-                    <h3 className="font-bold text-primary mb-2">{title}</h3>
-                    <p className="text-sm text-muted-foreground">{desc}</p>
-                  </article>
-                ))}
-              </div>
-              <p className="text-sm text-muted-foreground mt-6">
-                Quer entender a estrutura de suporte antes de solicitar?{" "}
-                <Link to="/empresa-de-ti-curitiba" className="text-accent font-semibold hover:underline">
-                  Veja a página institucional de empresa de TI em Curitiba
-                </Link>
-                .
-              </p>
+        {/* Já pode estar na primeira dobra: não ocultar após a hidratação. */}
+        <section className="py-12 md:py-16">
+          <div className="container mx-auto">
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-primary mb-6">
+              Necessidades empresariais mais comuns
+            </h2>
+            <div className="grid md:grid-cols-3 gap-4">
+              {NECESSIDADES.map(({ icon: Icon, title, desc }) => (
+                <article key={title} className="rounded-xl border border-border bg-card p-5">
+                  <Icon className="h-5 w-5 text-accent mb-3" aria-hidden="true" />
+                  <h3 className="font-bold text-primary mb-2">{title}</h3>
+                  <p className="text-sm text-muted-foreground">{desc}</p>
+                </article>
+              ))}
             </div>
-          </section>
-        </AnimatedSection>
+            <p className="text-sm text-muted-foreground mt-6">
+              Quer entender a estrutura de suporte antes de solicitar?{" "}
+              <Link to="/empresa-de-ti-curitiba" className="text-accent font-semibold hover:underline">
+                Veja a página institucional de empresa de TI em Curitiba
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
 
         <AnimatedSection>
           <section id="solicitar-atendimento" className="py-12 md:py-16 bg-card border-y border-border">
