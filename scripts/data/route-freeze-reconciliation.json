@@ -411,6 +411,146 @@
         "ciRun": 46270063302,
         "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
       }
+    },
+    "src/components/LocalFAQSection.tsx": {
+      "before": "f3ca374aee30a7c79f28f48d6008ec08",
+      "after": "aaa8b4c2b5d3d3efeb6b9b791916889e",
+      "note": "PR-86 · revisão individual 29/11/2026. Força montagem das respostas já existentes para paridade SSR, não muda pergunta, resposta ou seleção. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/ui/accordion.tsx": {
+      "before": "9587b5ca80cf0aa68bc2a4e6baacebbe",
+      "after": "b11c9b90492a8f257cb228e37ad9a164",
+      "note": "PR-86 · revisão individual 29/11/2026. Mantém conteúdo fechado oculto e interação aberta; forceMount opt-in, reduced-motion e comportamento padrão preservados. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/lib/categoryLocalContent.ts": {
+      "before": "424f6557a913ffafb329efe17cfe9975",
+      "after": "72b6141fe9c022cbf0847dd17b768d08",
+      "note": "PR-86 · revisão individual 29/11/2026. Helper de trilha compartilhado sem mudança de taxonomia, preço, FAQ ou conteúdo da categoria. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/lib/cidadesData.ts": {
+      "before": "beb0bf06284c0c9c64feafbd3f8751ca",
+      "after": "25aba27ec90de2f33a455e75627e39ee",
+      "note": "PR-86 · revisão individual 29/11/2026. Troca as listas de FAQ inline pela fonte única; comparação integral executada comprova 11 cidades, 56 perguntas/respostas e 8 serviços idênticos. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/lib/cidadesFaqs.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "30d2b40d369a5d69ce6f2336049daef1",
+      "note": "PR-86 · revisão individual 29/11/2026. Nova fonte única das FAQ de cidade; conteúdo e ordem idênticos aos da main (56 pares). Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD.",
+        "absence": "Ausente no selo e na main exata; before omitido deliberadamente."
+      }
+    },
+    "src/lib/seo/routeHead.ts": {
+      "before": "bac070baac3a4ea0726b8cc912038eef",
+      "after": "b6a0437987838e420c2c9f97dbd429c5",
+      "note": "PR-86 · revisão individual 29/11/2026. Aceita breadcrumb explícito e usa fonte única de FAQ de cidades; preservar canonical, metadados, robots e esquema padrão. Comparação integral de conteúdo de cidade e gates SSR aprovados. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/ComoFunciona.tsx": {
+      "before": "e1b9a61c50b738f134dd3f68bafb4c42",
+      "after": "391d1e8154458ac6095647cbb6cd07d7",
+      "note": "PR-86 · revisão individual 29/11/2026. Crédito da foto existente e montagem da FAQ já exibida, sem alteração de perguntas, respostas, regras comerciais ou CTA. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/FAQ.tsx": {
+      "before": "d7311bc41a8d6e95e9f6d0999bb56308",
+      "after": "ff8f5d886e614adaf679d3eb4f62704e",
+      "note": "PR-86 · revisão individual 29/11/2026. Introdução editorial orienta busca por tema e diagnóstico, sem claims, preço ou regra nova. forceMount conserva conteúdo de perguntas e respostas. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/hubs/CategoryLocalTemplate.tsx": {
+      "before": "57bceadecf1a7fe4060b31965dfcdf43",
+      "after": "a9c340cd3fa23d81558778f44925a386",
+      "note": "PR-86 · revisão individual 29/11/2026. Trilha visível e head SSR têm única fonte; remove FAQ duplicada do Helmet, mantendo 380 pares nas 76 rotas. Noindex, conteúdo, links e preços preservados. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/ColetaEntrega.tsx": {
+      "before": "7ba2c0ce5375d2edcce82f8974cffe21",
+      "after": "70bddea761f7c1c18c62fd1b5a204ab0",
+      "note": "PR-86 · revisão individual 29/11/2026. Crédito da fotografia e montagem das FAQ existentes; Offer/PriceSpecification deixa de repetir números históricos e passa a usar COLETA_TAXA_MINIMA (299,99) e DIAGNOSTICO_VALOR (99,99) da fonte canônica coletaConfig.ts, idêntica na main e no candidato. Texto e preço visível já usavam a mesma fonte; nenhuma alteração na política comercial. Selo/coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15315566385,
+        "ciRun": 46272502289,
+        "qa": "Markup de preço, paridade FAQ, licenças/créditos, originalidade e coortes aprovados. Blob coletaConfig.ts idêntico f6aae0d686c599a02c59ae453b89fbc67c4026e5; Freeze global e LCP permanecem em HOLD."
+      }
     }
   }
 }
