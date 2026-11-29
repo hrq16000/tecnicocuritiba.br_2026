@@ -8,7 +8,7 @@
   "files": {
     "src/routes/__root.tsx": {
       "before": "67cde857336531ad4af5aa038bab6541",
-      "after": "c54d13eda7370255ce5e0c5e4de40f18",
+      "after": "fd1bfa4d60b841ae325a1330fbe8f64c",
       "note": "Título e descrições de fallback separados dos metadados da home.",
       "revisions": [
         {
@@ -17,6 +17,20 @@
           "after": "c54d13eda7370255ce5e0c5e4de40f18",
           "intervention": "INT-2026-10-27-001",
           "reason": "Remover promessa de atendimento no mesmo dia do alt OpenGraph, sem alterar title/description/canonical/robots."
+        },
+        {
+          "sourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+          "before": "c54d13eda7370255ce5e0c5e4de40f18",
+          "after": "fd1bfa4d60b841ae325a1330fbe8f64c",
+          "reason": "R21: revisão exata da extração do loader externo de tags Google; nenhuma mudança de consentimento, configuração ou metadata. Selo histórico e limites mantidos.",
+          "review": {
+            "sourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+            "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+            "candidateCommit": "1959d927b772d2c9aa2bf7e2b203c7c75c233cad",
+            "freezeArtifact": 15316437603,
+            "ciRun": 46276460093,
+            "qa": "Diff integral do root preserva Consent Mode v2, defaults e atualização LGPD, IDs/configs, metadata, lock de rotas, links e demais scripts. VM do bootstrap exato: default denied, grant salvo, fila wa_click, load + 1000 ms, pointer/touch/keydown, deadline 2500 ms, readyState complete, script preexistente, limpeza e deduplicação. Fixture fail-closed 3/3. Não constitui homologação de analytics real, desempenho ou publicação; LH 3536–3579 ms permanece HOLD."
+          }
         }
       ]
     },
@@ -642,6 +656,34 @@
         "ciRun": 46274121382,
         "qa": "Mesmo blob de servicosCore, enrichmentStatus e triageConfig na main e candidato; teste isolado do loader com catálogo exato comparou argumentos de head, fallback e SHALLOW; build SSR, originalidade, FAQ e coortes passaram (não equivale a novo E2E/produção).",
         "absence": "Ausente no selo; já existente em main; before omitido deliberadamente."
+      }
+    },
+    "src/lib/gtagDeferredLoader.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "ad8b3e2467be2b674f63beebf1ae81d1",
+      "note": "R21: módulo adicionado para carregar SDK Google somente após primeiro input, load + 1s ou deadline de 2,5s. Não altera bootstrap/configuração e preserva fila; sem duplicação em teste isolado. A mudança é candidata, não prova melhoria Lighthouse.",
+      "review": {
+        "sourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "candidateCommit": "1959d927b772d2c9aa2bf7e2b203c7c75c233cad",
+        "freezeArtifact": 15316437603,
+        "ciRun": 46276460093,
+        "qa": "Diff integral do root preserva Consent Mode v2, defaults e atualização LGPD, IDs/configs, metadata, lock de rotas, links e demais scripts. VM do bootstrap exato: default denied, grant salvo, fila wa_click, load + 1000 ms, pointer/touch/keydown, deadline 2500 ms, readyState complete, script preexistente, limpeza e deduplicação. Fixture fail-closed 3/3. Não constitui homologação de analytics real, desempenho ou publicação; LH 3536–3579 ms permanece HOLD.",
+        "absence": "Ausente no selo; adição revisada do candidato, before omitido deliberadamente."
+      }
+    },
+    "src/lib/__tests__/gtagDeferredLoader.test.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "ad2c76d028fc768b554bad6e9929bfd4",
+      "note": "R21: teste isolado do loader adicionado no mesmo commit; cobertura de consentimento enfileirado, interação, deadline, readyState e deduplicação; não integra bundle runtime.",
+      "review": {
+        "sourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "candidateCommit": "1959d927b772d2c9aa2bf7e2b203c7c75c233cad",
+        "freezeArtifact": 15316437603,
+        "ciRun": 46276460093,
+        "qa": "Diff integral do root preserva Consent Mode v2, defaults e atualização LGPD, IDs/configs, metadata, lock de rotas, links e demais scripts. VM do bootstrap exato: default denied, grant salvo, fila wa_click, load + 1000 ms, pointer/touch/keydown, deadline 2500 ms, readyState complete, script preexistente, limpeza e deduplicação. Fixture fail-closed 3/3. Não constitui homologação de analytics real, desempenho ou publicação; LH 3536–3579 ms permanece HOLD.",
+        "absence": "Ausente no selo; adição revisada do candidato, before omitido deliberadamente."
       }
     }
   }
