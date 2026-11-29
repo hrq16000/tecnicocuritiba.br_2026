@@ -4,7 +4,7 @@
   "reviewedSourceCommit": "6ef7ab4567de0920ec918c8c834635ec64a96f66",
   "comparisonBase": "07d3b0da0773047c0581328c725c2995bb35971b",
   "reviewedAt": "2026-10-27",
-  "scope": "Reconciliação das 12 rotas alteradas no histórico após o freeze. O selo histórico permanece intacto; hashes futuros diferentes continuam bloqueados. Revisões aprovadas de metadata mantêm a cadeia de hashes e o motivo da intervenção. Revisão individual pós-janela de quatro arquivos do seletor/funil na PR #86: apenas hashes comprovados, sem reclassificação de coorte ou aprovação de publicação. Não se aplica aos demais drifts.",
+  "scope": "Reconciliação das 12 rotas alteradas no histórico após o freeze. O selo histórico permanece intacto; hashes futuros diferentes continuam bloqueados. Revisões aprovadas de metadata mantêm a cadeia de hashes e o motivo da intervenção. Revisão individual pós-janela de quatro arquivos do seletor/funil na PR #86: apenas hashes comprovados, sem reclassificação de coorte ou aprovação de publicação. Não se aplica aos demais drifts. Revisão adicional pós-janela apenas de Contato.tsx e wifiTvBairroData.ts, com comparação integral desde o selo, proveniência e hashes do CI; os demais drifts seguem bloqueados.",
   "files": {
     "src/routes/__root.tsx": {
       "before": "67cde857336531ad4af5aa038bab6541",
@@ -259,6 +259,32 @@
         "lighthouseRun": 46222474215,
         "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD.",
         "absence": "Arquivo ausente no selo; before é omitido deliberadamente para a comparação exata de ausência do gate existente."
+      }
+    },
+    "src/pages/Contato.tsx": {
+      "before": "ed9a79e3c7b68f31b22ff02a0b2696b4",
+      "after": "c174efe0cac6855b6b87f47e113e5ab7",
+      "note": "PR-86 · revisão individual 29/11/2026. Delta integral desde o selo é apenas orientação de preparo da solicitação, triagem e proteção de dados pessoais. Nenhuma alteração de CTA, preço, contato ou regra de indexação. Blobs da main e do selo idênticos; candidato coincide com a5909cd.",
+      "review": {
+        "sourceCommit": "a5909cdda4f82238a5992786947653591e604fb6",
+        "reviewedSourceCommit": "ae10c3c93c872ad87867b46a2e270155d234e1cd",
+        "freezeArtifact": 15299541448,
+        "originalityArtifact": 15299680598,
+        "ciRun": 46233513088,
+        "qa": "682/682 Vitest, build compilado, originalidade 130/130 (0 bloqueios, 0 pares acima do teto), coortes 91/29/10. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/servico-bairro/wifiTvBairroData.ts": {
+      "before": "d0fc5786650f9d1e156973826354a8dd",
+      "after": "75d9a2bcb69238a8ab9c486b22adb5b4",
+      "note": "PR-86 · revisão individual 29/11/2026. Delta integral desde o selo distingue narrativa Wi-Fi e TV só no Jardim das Américas; fallback original preservado para as outras localidades. Sem alteração de preço, indexable, slug, FAQ ou CTA. Blobs da main e selo idênticos; candidato coincide com a5909cd.",
+      "review": {
+        "sourceCommit": "a5909cdda4f82238a5992786947653591e604fb6",
+        "reviewedSourceCommit": "ae10c3c93c872ad87867b46a2e270155d234e1cd",
+        "freezeArtifact": 15299541448,
+        "originalityArtifact": 15299680598,
+        "ciRun": 46233513088,
+        "qa": "682/682 Vitest, build compilado, originalidade 130/130 (0 bloqueios, 0 pares acima do teto), coortes 91/29/10. Freeze global e LCP continuam em HOLD."
       }
     }
   }
