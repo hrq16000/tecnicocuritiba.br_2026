@@ -551,6 +551,98 @@
         "ciRun": 46272502289,
         "qa": "Markup de preço, paridade FAQ, licenças/créditos, originalidade e coortes aprovados. Blob coletaConfig.ts idêntico f6aae0d686c599a02c59ae453b89fbc67c4026e5; Freeze global e LCP permanecem em HOLD."
       }
+    },
+    "src/pages/problemas/DobradicaNotebookQuebrada.tsx": {
+      "before": "d0141fd1cb0a08cec2e5a1b95264c482",
+      "after": "8ee0dccca9eb400653590e7e2268d7a5",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar”, preservando orientação de não forçar a tampa. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/HdNaoReconhecido.tsx": {
+      "before": "b4fa1e935215bbb0933f8992ed01ca92",
+      "after": "ecbbe01da055b0ff8ade4384f797a447",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Três ajustes editoriais: diagnóstico não presume causa física, presença na BIOS não garante arquivos acessíveis e hipótese de falha do SSD é condicional. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/MonitorSemSinal.tsx": {
+      "before": "8d382927506174fc66d7a18e565882e8",
+      "after": "488186cd03967c9f636a58da736735e0",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar”, preservando advertência sobre conector com pino torto. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/TelaAzulWindows.tsx": {
+      "before": "e51257b3a8ddc05bac0d5d184ef96fee",
+      "after": "bae4bba047108d10cddcbdabfb5e7dec",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar”, preservando advertência sobre atualização de BIOS sem confirmar modelo. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/TouchpadNaoFunciona.tsx": {
+      "before": "0124b7e933de5179631f466870332ec5",
+      "after": "0b32dab60ac7d21746236a2a2834d0f5",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar” na legenda da foto, sem alterar foto ou descrição técnica. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/WebcamNaoFunciona.tsx": {
+      "before": "1edaeb867f6e0cacb98303f6a543396a",
+      "after": "23c664710b827d1ba8476865ca1d8a0c",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar”, preservando orientação de não forçar a moldura. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/routes/servicos.conserto-impressora-3d.tsx": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "c59dff572f48f8e8c7f12ce7c001ebf4",
+      "note": "R21 · revisão da rota 3D pública SHALLOW já existente na main. Único delta do candidato: loader dinâmico do mesmo catálogo e fallback noindex. Argumentos de head SSR, conteúdo, FAQ, coleta/entrega, mínimo R$ 500,00, peças não inclusas, status SHALLOW e condição de prova visual preservados. Não promove indexação.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Mesmo blob de servicosCore, enrichmentStatus e triageConfig na main e candidato; teste isolado do loader com catálogo exato comparou argumentos de head, fallback e SHALLOW; build SSR, originalidade, FAQ e coortes passaram (não equivale a novo E2E/produção).",
+        "absence": "Ausente no selo; já existente em main; before omitido deliberadamente."
+      }
     }
   }
 }
