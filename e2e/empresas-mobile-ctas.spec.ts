@@ -27,6 +27,48 @@ const gaEvents = (page: Page) =>
     }),
   );
 
+test("diagnostic: identifies the largest contentful paint candidate", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as {
+      __lcpDiagnostics?: Array<Record<string, unknown>>;
+    };
+    w.__lcpDiagnostics = [];
+    const observer = new PerformanceObserver((list) => {
+      for (const raw of list.getEntries()) {
+        const entry = raw as PerformanceEntry & {
+          element?: Element | null;
+          size?: number;
+          url?: string;
+        };
+        const element = entry.element ?? null;
+        const rect = element?.getBoundingClientRect();
+        w.__lcpDiagnostics?.push({
+          startTime: Math.round(entry.startTime),
+          size: entry.size ?? null,
+          tag: element?.tagName ?? null,
+          id: element?.id ?? null,
+          className: typeof element?.className === "string" ? element.className : null,
+          text: element?.textContent?.trim().replace(/\\s+/g, " ").slice(0, 140) ?? null,
+          position: element ? getComputedStyle(element).position : null,
+          rect: rect
+            ? { width: Math.round(rect.width), height: Math.round(rect.height), top: Math.round(rect.top) }
+            : null,
+          url: entry.url ?? null,
+        });
+      }
+    });
+    observer.observe({ type: "largest-contentful-paint", buffered: true });
+  });
+
+  await page.goto("/empresas", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(2500);
+  const entries = await page.evaluate(
+    () => (window as unknown as { __lcpDiagnostics?: Array<Record<string, unknown>> }).__lcpDiagnostics ?? [],
+  );
+  console.log("[lcp-diagnostic]", JSON.stringify(entries));
+  expect(entries.length).toBeGreaterThan(0);
+});
+
 async function abrirLanding(page: Page) {
   await page.goto("/empresas");
   await page.waitForLoadState("domcontentloaded");
