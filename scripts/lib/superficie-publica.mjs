@@ -5,9 +5,9 @@
  * é contaminado quando muda o HTML público de uma URL curada. Este módulo é a
  * fonte única dessa distinção.
  *
- *  ADMIN_CHANGE               → painéis internos, autenticados, fora do índice.
- *  CI_CHANGE                  → scripts, gates, workflows, dependências.
- *  OBSERVABILITY_CHANGE       → relatórios, snapshots, ledger, documentação.
+ *  ADMIN_CHANGE               → painéis e integrações autenticadas, fora do HTML curado.
+ *  CI_CHANGE                  → scripts, gates, workflows, dependências e testes.
+ *  OBSERVABILITY_CHANGE       → relatórios, snapshots, ledger, documentação e telemetria.
  *  NON_CURATED_PUBLIC_CHANGE  → rotas públicas fora do conjunto curado.
  *  PUBLIC_CHANGE              → superfície pública curada: afeta o experimento.
  */
@@ -31,10 +31,44 @@ const PUBLICO_NAO_CURADO = [
   "src/lib/bairrosBaseline.ts",
 ];
 
-const ADMIN = ["src/pages/admin/", "src/components/admin/", "src/routes/admin", "src/hooks/useAdminAuth"];
-const CI = [".github/", "scripts/", "e2e/", "src/__tests__/", "src/test/", "src/routeTree.gen.ts", "playwright", "vitest", "package.json", "package-lock.json",
-  "bun.lockb", "tsconfig", "eslint", "lighthouserc", "vite.config", "supabase/"];
-const OBSERVABILIDADE = ["reports/", "docs/", ".lovable/", "public/fotos/manifest"];
+const ADMIN = [
+  "src/pages/admin/",
+  "src/components/admin/",
+  "src/routes/admin",
+  "src/hooks/useAdminAuth",
+  // MCP OAuth-protegido, somente leitura e sem alteração do HTML público.
+  "src/lib/mcp/",
+];
+const CI = [
+  ".github/",
+  "scripts/",
+  "e2e/",
+  "src/__tests__/",
+  "src/test/",
+  "src/lib/mcp/__tests__/",
+  "src/lib/funnelAnalytics.test.ts",
+  "src/routeTree.gen.ts",
+  "playwright",
+  "vitest",
+  "package.json",
+  "package-lock.json",
+  "bun.lockb",
+  "tsconfig",
+  "eslint",
+  "lighthouserc",
+  "vite.config",
+  "supabase/",
+];
+const OBSERVABILIDADE = [
+  "reports/",
+  "docs/",
+  ".lovable/",
+  "public/fotos/manifest",
+  // Chave de verificação IndexNow: não representa página ou conteúdo curado.
+  "public/85fad1bb57c44507a97ed5bc051f6da8.txt",
+  // Telemetria do funil: registra eventos, sem alterar HTML, metadata ou links.
+  "src/lib/funnelAnalytics.ts",
+];
 
 // Produtos do script report-faq-parity: evidência da auditoria, não HTML curado.
 const RELATORIOS_FAQ = new Set(["public/reports/faq-parity.csv", "public/reports/faq-parity.md"]);
@@ -60,10 +94,10 @@ function ehBairroBaseline(p) {
 /** @returns {"ADMIN_CHANGE"|"CI_CHANGE"|"OBSERVABILITY_CHANGE"|"NON_CURATED_PUBLIC_CHANGE"|"PUBLIC_CHANGE"|"IGNORED"} */
 export function classificarArquivo(rel) {
   const p = rel.replace(/\\/g, "/");
-  if (ADMIN.some((a) => p.startsWith(a) || p.includes(a))) return "ADMIN_CHANGE";
   if (PUBLICO_NAO_CURADO.some((a) => p.startsWith(a))) return "NON_CURATED_PUBLIC_CHANGE";
   if (ehBairroBaseline(p)) return "NON_CURATED_PUBLIC_CHANGE";
   if (CI.some((a) => p.startsWith(a) || p.includes(a))) return "CI_CHANGE";
+  if (ADMIN.some((a) => p.startsWith(a) || p.includes(a))) return "ADMIN_CHANGE";
   if (OBSERVABILIDADE.some((a) => p.startsWith(a)) || RELATORIOS_FAQ.has(p) || ehJsonArtefato(p)) return "OBSERVABILITY_CHANGE";
   if (p.startsWith("src/") || p.startsWith("public/") || p === "index.html") return "PUBLIC_CHANGE";
   return "IGNORED";

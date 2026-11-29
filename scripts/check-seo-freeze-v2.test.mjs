@@ -9,9 +9,16 @@ import { classificarArquivo, impressaoDigitalRepo } from "./lib/superficie-publi
 
 const gate = fileURLToPath(new URL("./check-seo-freeze-v2.mjs", import.meta.url));
 
-test("classifica apenas os dois relatórios gerados de FAQ como observabilidade", () => {
+test("classifica observabilidade, integrações autenticadas e testes fora do HTML curado", () => {
   assert.equal(classificarArquivo("public/reports/faq-parity.csv"), "OBSERVABILITY_CHANGE");
   assert.equal(classificarArquivo("public/reports/faq-parity.md"), "OBSERVABILITY_CHANGE");
+  assert.equal(classificarArquivo("public/85fad1bb57c44507a97ed5bc051f6da8.txt"), "OBSERVABILITY_CHANGE");
+  assert.equal(classificarArquivo("src/lib/funnelAnalytics.ts"), "OBSERVABILITY_CHANGE");
+  assert.equal(classificarArquivo("src/lib/mcp/index.ts"), "ADMIN_CHANGE");
+  assert.equal(classificarArquivo("src/lib/mcp/tools/validate-seo.ts"), "ADMIN_CHANGE");
+  assert.equal(classificarArquivo("src/lib/mcp/__tests__/mcp-auth-audit.test.ts"), "CI_CHANGE");
+  assert.equal(classificarArquivo("src/lib/funnelAnalytics.test.ts"), "CI_CHANGE");
+  assert.equal(classificarArquivo("src/lib/precosConfig.ts"), "PUBLIC_CHANGE");
   assert.equal(classificarArquivo("public/reports/faq-parity-page.html"), "PUBLIC_CHANGE");
   assert.equal(classificarArquivo("src/components/LocalFAQSection.tsx"), "PUBLIC_CHANGE");
   assert.equal(classificarArquivo("src/__tests__/equipmentIcons.test.ts"), "CI_CHANGE");

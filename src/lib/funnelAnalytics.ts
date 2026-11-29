@@ -14,7 +14,6 @@ import {
   routeTypeFromPath,
   viewportBucket,
 } from "./trackingTaxonomy";
-import { supabase } from "@/integrations/supabase/client";
 import { recordCtaSpan } from "./observability/otel";
 import { ensureLeadId, isDuplicateBurst } from "./leadDedup";
 import { gtagReportConversion } from "./analytics";
@@ -434,13 +433,26 @@ function persistClickEvent(eventType: string, location: string, ctx: { modalidad
     ...row
   } = payload as Record<string, unknown> & { device?: string; viewport_width?: number };
 
-  // Fire-and-forget; nunca bloqueia o clique.
-  void supabase.from("click_events").insert(row as never).then(({ error }) => {
-    if (error && (window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
-      // eslint-disable-next-line no-console
-      console.debug("[click_events] insert failed", error.message);
-    }
-  });
+  // Fire-and-forget; carrega o cliente pesado somente quando existe evento
+  // para persistir. O clique e o fluxo de WhatsApp nunca aguardam o import.
+  const debug = (window as unknown as { __funnelDebug?: boolean }).__funnelDebug;
+  void import("@/integrations/supabase/client")
+    .then(({ supabase }) => supabase.from("click_events").insert(row as never))
+    .then(({ error }) => {
+      if (error && debug) {
+        // eslint-disable-next-line no-console
+        console.debug("[click_events] insert failed", error.message);
+      }
+    })
+    .catch((error: unknown) => {
+      if (debug) {
+        // eslint-disable-next-line no-console
+        console.debug(
+          "[click_events] insert failed",
+          error instanceof Error ? error.message : "unknown error",
+        );
+      }
+    });
 }
 
 /**
