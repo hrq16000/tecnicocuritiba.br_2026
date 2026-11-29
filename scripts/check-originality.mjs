@@ -30,6 +30,7 @@
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ACTIVE_SITEMAPS } from "./lib/curated-urls.mjs";
+import { readRenderedMainText } from "./lib/rendered-main-text.mjs";
 
 const args = process.argv.slice(2);
 const REPORT_ONLY = args.includes("--report");
@@ -175,7 +176,7 @@ if (STATIC_MODE) {
       }
       await page.waitForSelector("main", { timeout: 15000 }).catch(() => null);
       const text = await page
-        .evaluate(() => (document.querySelector("main") || document.body)?.innerText || "")
+        .evaluate(readRenderedMainText)
         .catch(() => "");
       if (!text.trim()) {
         missing.push(p);

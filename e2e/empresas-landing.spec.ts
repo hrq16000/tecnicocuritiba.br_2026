@@ -148,26 +148,3 @@ test("landing /empresas entrega noindex e canonical no HTML inicial e após hidr
     "https://tecnico.curitiba.br/empresas",
   );
 });
-
-// O logo do cabeçalho já vem no SSR; o navegador escolhe a dimensão por DPR.
-test.describe("logo responsiva, sem preload fixo redundante", () => {
-  test.use({ deviceScaleFactor: 2 });
-  for (const width of [390, 768, 1440]) {
-    test(`cabeçalho em ${width}px preserva logo e dimensões`, async ({ page }) => {
-      await page.setViewportSize({ width, height: width === 390 ? 844 : width === 768 ? 1024 : 900 });
-      const response = await page.goto("/empresas");
-      expect(response?.status()).toBe(200);
-      const logo = page.getByTestId("site-header").locator("img");
-      await expect(logo).toBeVisible();
-      await expect.poll(() => logo.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-      await expect.poll(() => logo.evaluate((img) => new URL((img as HTMLImageElement).currentSrc).pathname)).toBe("/logo-480.webp");
-      await expect(logo).toHaveAttribute("width", "304");
-      await expect(logo).toHaveAttribute("height", "71");
-      await expect(page.locator('link[rel="preload"][as="image"][href="/logo.webp"]')).toHaveCount(0);
-      const rect = await logo.boundingBox();
-      expect(rect).not.toBeNull();
-      expect(rect!.x).toBeGreaterThanOrEqual(0);
-      expect(rect!.x + rect!.width).toBeLessThanOrEqual(width + 1);
-    });
-  }
-});

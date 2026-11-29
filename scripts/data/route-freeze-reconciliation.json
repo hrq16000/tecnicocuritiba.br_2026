@@ -102,7 +102,7 @@
     },
     "src/routes/problemas.$slug.tsx": {
       "before": "b35d15d9c5b94927007d06e9433039cb",
-      "after": "0b3c9827b2ade5a8f427f6e69a7b337f",
+      "after": "e2693088a640e7a63acf297bf69fb358",
       "note": "Metadados SSR específicos adicionados; política noindex preservada.",
       "revisions": [
         {
@@ -118,12 +118,19 @@
           "after": "0b3c9827b2ade5a8f427f6e69a7b337f",
           "intervention": "INT-2026-10-27-002",
           "reason": "Loader busca apenas o artigo via Server Function; base editorial não é necessária no cliente."
+        },
+        {
+          "sourceCommit": "657e45e46b9426bbd75470e953b8c24aa99f43cf",
+          "before": "0b3c9827b2ade5a8f427f6e69a7b337f",
+          "after": "e2693088a640e7a63acf297bf69fb358",
+          "intervention": "PR-86",
+          "reason": "Carregar índice editorial apenas na rota e derivar head dos mesmos campos do artigo retornado pelo loader. Preserva title, description, canonical, noindex e 404; homologação integral obrigatória."
         }
       ]
     },
     "src/routes/procedimentos.$slug.tsx": {
       "before": "c0a27b2c752e944f931f3049088cf320",
-      "after": "0b91d63ad1b44b105e5a784cfa6f6679",
+      "after": "e5eb9ba850d844b8d866b0c0b7c16105",
       "note": "Metadados SSR específicos adicionados; política noindex preservada.",
       "revisions": [
         {
@@ -132,6 +139,13 @@
           "after": "0b91d63ad1b44b105e5a784cfa6f6679",
           "intervention": "INT-2026-10-27-002",
           "reason": "Procedimentos reutiliza loader de artigo no servidor e metadata leve; canonical hidratado acompanha o path real."
+        },
+        {
+          "sourceCommit": "657e45e46b9426bbd75470e953b8c24aa99f43cf",
+          "before": "0b91d63ad1b44b105e5a784cfa6f6679",
+          "after": "e5eb9ba850d844b8d866b0c0b7c16105",
+          "intervention": "PR-86",
+          "reason": "Carregar índice editorial apenas na rota e derivar head dos mesmos campos do artigo retornado pelo loader. Preserva title, description, canonical, noindex e 404; homologação integral obrigatória."
         }
       ]
     },

@@ -137,8 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      // A logo responsiva já é descoberta no HTML SSR, eager e fetchPriority=high.
-      // Não pré-carregar o original de 640px em paralelo ao srcSet escolhido.
+      { rel: "preload", as: "image", href: "/logo.webp", type: "image/webp", fetchPriority: "high" },
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://www.google-analytics.com" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
