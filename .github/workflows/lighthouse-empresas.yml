@@ -4,6 +4,9 @@
 # limites de lighthouserc.empresas.json. O status de JSON-LD (Service + FAQPage)
 # é validado pelos specs Playwright de /empresas, executados no mesmo job — o
 # JSON-LD é injetado na hidratação e o Lighthouse não o audita de forma dura.
+# /empresas é uma landing noindex, follow por contrato. A auditoria de
+# indexabilidade fica no E2E obrigatório (SSR + hidratação + canonical único);
+# o Lighthouse exige os mesmos limites das demais auditorias SEO e performance.
 name: lighthouse-empresas
 
 on:

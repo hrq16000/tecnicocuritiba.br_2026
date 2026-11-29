@@ -7,6 +7,8 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { gzip } from "node:zlib";
+import { promisify } from "node:util";
 
 const MIME = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
@@ -16,6 +18,22 @@ const MIME = {
   ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
   ".ico": "image/x-icon", ".pdf": "application/pdf", ".woff": "font/woff", ".woff2": "font/woff2",
 };
+
+const gzipAsync = promisify(gzip);
+const compressible = (type) => /^(text\/|application\/(?:json|xml|javascript)|image\/svg\+xml)/i.test(type);
+
+// Cloudflare entrega texto compactado quando o agente anuncia suporte.
+// O preview reproduz a negociação HTTP para todos os assets, não só para LH.
+function acceptsGzip(header) {
+  const values = new Map();
+  for (const item of String(header ?? "").split(",")) {
+    const [encoding, ...params] = item.trim().toLowerCase().split(";");
+    const quality = params.find((p) => /^\s*q\s*=/.test(p));
+    const q = quality === undefined ? 1 : Number(quality.split("=")[1]);
+    values.set(encoding, Number.isFinite(q) && q > 0 && q <= 1 ? q : 0);
+  }
+  return (values.get("gzip") ?? values.get("*") ?? 0) > 0;
+}
 
 export async function createBuiltPreview({ distDir = "dist", handler } = {}) {
   const dist = path.resolve(distDir);
@@ -41,8 +59,22 @@ export async function createBuiltPreview({ distDir = "dist", handler } = {}) {
           try {
             if (!(await stat(file)).isFile()) continue;
             const body = await readFile(file);
-            res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });
-            res.end(req.method === "HEAD" ? undefined : body);
+            const type = MIME[path.extname(file)] || "application/octet-stream";
+            const headers = { "Content-Type": type };
+            let payload = body;
+            if (body.length >= 1024 && compressible(type)) {
+              headers.Vary = "Accept-Encoding";
+              if (acceptsGzip(req.headers["accept-encoding"])) {
+                const compressed = await gzipAsync(body);
+                if (compressed.length < body.length) {
+                  payload = compressed;
+                  headers["Content-Encoding"] = "gzip";
+                }
+              }
+            }
+            headers["Content-Length"] = payload.length;
+            res.writeHead(200, headers);
+            res.end(req.method === "HEAD" ? undefined : payload);
             return;
           } catch (error) {
             if (!["ENOENT", "ENOTDIR"].includes(error.code)) throw error;
