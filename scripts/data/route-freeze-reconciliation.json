@@ -685,6 +685,47 @@
         "qa": "Diff integral do root preserva Consent Mode v2, defaults e atualização LGPD, IDs/configs, metadata, lock de rotas, links e demais scripts. VM do bootstrap exato: default denied, grant salvo, fila wa_click, load + 1000 ms, pointer/touch/keydown, deadline 2500 ms, readyState complete, script preexistente, limpeza e deduplicação. Fixture fail-closed 3/3. Não constitui homologação de analytics real, desempenho ou publicação; LH 3536–3579 ms permanece HOLD.",
         "absence": "Ausente no selo; adição revisada do candidato, before omitido deliberadamente."
       }
+    },
+    "src/components/bairro/BairroLocalLayout.tsx": {
+      "before": "6657ed81ca0caddfa0608de30b1a7a37",
+      "after": "41edde02aa03c5abcd1636d1acfb7a0a",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Adição isolada de interlink local já presente na main: componente recebe slug/nome existentes e aponta para serviços, vizinhos da região (até oito, excluindo bairro atual) e hub /areas-atendidas. Nenhum dado de preço, CTA, schema ou metadado é modificado neste arquivo.",
+      "review": {
+        "sourceCommit": "02947ff6c8377fe0d558724ad40ca9bc12e62661",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15322670272,
+        "ciRun": 46289824565,
+        "qa": "Blobs idênticos entre main e candidato e hashes do relatório CI conferidos. Diff desde o selo e uso no template revisados; unidade e integração do candidato aprovadas. Interlink existente e catálogo de regiões têm blobs iguais em main/candidato. Não aprova publicação ou novo conteúdo/alterações de coorte; Freeze global, E2E e LCP seguem HOLD."
+      }
+    },
+    "src/components/bairro/DicasLocaisList.tsx": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "50f641e93d19121c45bffa6d15f8282f",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Componente de apresentação existente na main, sem efeitos, URLs, CTA ou alteração de dados. Renderiza strings fornecidas pelo template em lista semântica e ícone decorativo; teste dedicado cobre lista/texto.",
+      "review": {
+        "sourceCommit": "02947ff6c8377fe0d558724ad40ca9bc12e62661",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15322670272,
+        "ciRun": 46289824565,
+        "qa": "Blobs idênticos entre main e candidato e hashes do relatório CI conferidos. Diff desde o selo e uso no template revisados; unidade e integração do candidato aprovadas. Interlink existente e catálogo de regiões têm blobs iguais em main/candidato. Não aprova publicação ou novo conteúdo/alterações de coorte; Freeze global, E2E e LCP seguem HOLD.",
+        "absence": "Ausente no selo; já existente em main; before omitido deliberadamente."
+      }
+    },
+    "src/lib/bairroDataSchema.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "0096f94b895b4fdb2f114dc2cc612fd6",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Validador Zod existente na main, sem conteúdo comercial, URLs, coorte ou I/O; campos de bairro e metadados são validados como texto e dicas opcionais como lista de strings não vazias. Testes dedicados validam dados completos e rejeitam dicas não textuais; enriquecimento utiliza dados fornecidos.",
+      "review": {
+        "sourceCommit": "02947ff6c8377fe0d558724ad40ca9bc12e62661",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15322670272,
+        "ciRun": 46289824565,
+        "qa": "Blobs idênticos entre main e candidato e hashes do relatório CI conferidos. Diff desde o selo e uso no template revisados; unidade e integração do candidato aprovadas. Interlink existente e catálogo de regiões têm blobs iguais em main/candidato. Não aprova publicação ou novo conteúdo/alterações de coorte; Freeze global, E2E e LCP seguem HOLD.",
+        "absence": "Ausente no selo; já existente em main; before omitido deliberadamente."
+      }
     }
   }
 }
