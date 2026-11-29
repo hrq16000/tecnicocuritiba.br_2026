@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogLocalidadeContext, rankLocalidades } from "./localidade-filter";
+import { catalogLocalidadeContext, rankLocalidades } from "@/lib/localidade-filter";
 
 const options = ["Água Verde, Curitiba", "São José dos Pinhais, PR", "São Francisco, Curitiba", "Pinhais, PR", "Portão, Curitiba"];
 

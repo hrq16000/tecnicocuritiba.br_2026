@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Laptop, Tv, Smartphone, TabletSmartphone, Speaker, Gamepad2, Boxes, HelpCircle } from "lucide-react";
 import { EQUIPMENTS } from "@/lib/funnel/triageConfig";
-import { resolveEquipmentIcon } from "./equipmentIcons";
+import { resolveEquipmentIcon } from "@/components/funnel/equipmentIcons";
 
 describe("equipment icons", () => {
   it("preserves every icon in the canonical equipment catalog", () => {
