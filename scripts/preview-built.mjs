@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { gzip } from "node:zlib";
+import { createGzip, gzip } from "node:zlib";
 import { promisify } from "node:util";
 
 const MIME = {
@@ -89,10 +89,28 @@ export async function createBuiltPreview({ distDir = "dist", handler } = {}) {
       });
       const response = await handler.fetch(request, {}, { waitUntil(p) { Promise.resolve(p).catch(() => {}); } });
       res.statusCode = response.status;
-      for (const [name, value] of response.headers) if (name !== "set-cookie") res.setHeader(name, value);
+      // A borda de produção também compacta documentos HTML SSR. Preserve o stream,
+      // cookies, status e cabeçalhos; não recompacte nem transforme range/no-transform.
+      const html = /^text\/html(?:;|$)/i.test(response.headers.get("content-type") || "");
+      const vary = response.headers.get("vary") || "";
+      const canCompress = html && response.status === 200
+        && (req.method === "GET" || req.method === "HEAD")
+        && !req.headers.range && !response.headers.has("content-range")
+        && !response.headers.has("content-encoding")
+        && !/(?:^|,)\s*no-transform\b/i.test(response.headers.get("cache-control") || "");
+      const compress = canCompress && acceptsGzip(req.headers["accept-encoding"]);
+      for (const [name, value] of response.headers) {
+        if (name === "set-cookie" || (compress && (name === "content-length" || name === "etag"))) continue;
+        res.setHeader(name, value);
+      }
+      if (canCompress && !vary.split(",").some((v) => ["*", "accept-encoding"].includes(v.trim().toLowerCase()))) {
+        res.setHeader("Vary", vary ? `${vary}, Accept-Encoding` : "Accept-Encoding");
+      }
+      if (compress) res.setHeader("Content-Encoding", "gzip");
       const cookies = response.headers.getSetCookie();
       if (cookies.length) res.setHeader("set-cookie", cookies);
       if (req.method === "HEAD" || !response.body) res.end();
+      else if (compress) await pipeline(Readable.fromWeb(response.body), createGzip(), res);
       else await pipeline(Readable.fromWeb(response.body), res);
     } catch (error) {
       console.error("[preview-built]", error.message);
@@ -112,3 +130,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const server = await createBuiltPreview({ distDir: values.dist });
   server.listen(port, values.host, () => console.log(`[preview-built] http://${values.host}:${port}`));
 }
+

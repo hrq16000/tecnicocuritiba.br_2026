@@ -127,3 +127,45 @@ test("preview negocia gzip para assets de texto e preserva conteúdo, HEAD e bin
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("preview compacta HTML SSR como em produção sem quebrar stream, cookies, HEAD e Vary", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "built-preview-ssr-gzip-"));
+  let server;
+  const html = "<main>" + "Olá, conteúdo SSR. ".repeat(3000) + "</main>";
+  try {
+    server = await createBuiltPreview({ distDir: dir, handler: { fetch(req) {
+      const p = new URL(req.url).pathname;
+      const headers = new Headers({ "content-type": p === "/sse" ? "text/event-stream" : "text/html; charset=utf-8",
+        "vary": "Origin", "content-length": String(Buffer.byteLength(html)), "etag": '"original"' });
+      headers.append("set-cookie", "a=1; Path=/");
+      headers.append("set-cookie", "b=2; Path=/");
+      if (p === "/no-transform") headers.set("cache-control", "private, no-transform");
+      return new Response(req.method === "HEAD" ? null : html, { headers, status: p === "/404" ? 404 : 200 });
+    } } });
+    const options = { headers: { "accept-encoding": "gzip" } };
+    const compressed = await request(server, "/ssr", options);
+    assert.equal(compressed.headers.get("content-encoding"), "gzip");
+    assert.equal(compressed.headers.get("vary"), "Origin, Accept-Encoding");
+    assert.equal(compressed.headers.get("content-length"), undefined);
+    assert.equal(compressed.headers.get("etag"), undefined);
+    assert.deepEqual(compressed.headers.get("set-cookie"), ["a=1; Path=/", "b=2; Path=/"]);
+    assert.equal(gunzipSync(compressed.body).toString(), html);
+    const identity = await request(server, "/ssr", { headers: { "accept-encoding": "gzip;q=0" } });
+    assert.equal(identity.headers.get("content-encoding"), undefined);
+    assert.equal(identity.headers.get("vary"), "Origin, Accept-Encoding");
+    assert.equal(await identity.text(), html);
+    const head = await request(server, "/ssr", { ...options, method: "HEAD" });
+    assert.equal(head.headers.get("content-encoding"), "gzip");
+    assert.equal(head.body.length, 0);
+    for (const p of ["/no-transform", "/sse", "/404"]) {
+      const r = await request(server, p, options);
+      assert.equal(r.headers.get("content-encoding"), undefined);
+      assert.equal(await r.text(), html);
+    }
+    assert.equal((await request(server, "/ssr", { headers: { ...options.headers, range: "bytes=0-10" } })).headers.get("content-encoding"), undefined);
+  } finally {
+    if (server) server.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
