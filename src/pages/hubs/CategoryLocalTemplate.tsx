@@ -96,16 +96,6 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
   const credit = coverCredit(category);
   const { cidades, bairros } = coberturaLista();
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q.replace(/\?$/, "") + `?`,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
   // Locais relacionados (outros 6)
   const related = LOCAIS.filter((l) => l.slug !== local.slug).slice(0, 6);
 
@@ -119,11 +109,11 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
         noindex
         breadcrumbs={breadcrumbs}
       />
+      {/* FAQPage é emitido pelo head SSR da rota, a partir dos mesmos faqs. */}
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(imageSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />

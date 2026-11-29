@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { seoHead } from "@/lib/seo/routeHead";
 import { CATEGORIES } from "@/pages/hubs/categories";
 import { findLocal } from "@/pages/hubs/locais";
-import { categoryLocalBreadcrumbs, categoryLocalMeta } from "@/lib/categoryLocalContent";
+import { categoryLocalBreadcrumbs, categoryLocalMeta, localizedFaqs } from "@/lib/categoryLocalContent";
 import { ConsertoSomCity } from "@/pages/hubs/CategoryLocalTemplate";
 
 export const Route = createFileRoute("/conserto-som/$local")({
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/conserto-som/$local")({
         "Conserto de som e áudio com coleta e entrega na região de Curitiba, diagnóstico em bancada e valor aprovado antes do reparo.",
       noindex: true,
       breadcrumbs: local ? categoryLocalBreadcrumbs(CATEGORIES.som, local) : undefined,
+      faq: local ? localizedFaqs(CATEGORIES.som, local).map((f) => ({ question: f.q, answer: f.a })) : undefined,
     });
   },
   component: ConsertoSomCity,

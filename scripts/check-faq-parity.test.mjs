@@ -12,10 +12,11 @@ const scripts = path.dirname(fileURLToPath(import.meta.url));
 const routes = CATEGORIES.flatMap((cat) => LOCAIS.map((local) => [
   `/${cat.slug}/${local.slug}`, localizedFaqs(cat, local),
 ]));
+const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 function page(faqs, { robots = "noindex, follow", omitAnswer = false, duplicate = false } = {}) {
   const schema = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ name: f.q, acceptedAnswer: { text: f.a } })) };
   const script = `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
-  return `<meta name="robots" content="${robots}">${script}${duplicate ? script : ""}${faqs.map((f) => `<details><summary>${f.q}</summary><p>${omitAnswer ? "" : f.a}</p></details>`).join("")}`;
+  return `<meta name="robots" content="${robots}">${script}${duplicate ? script : ""}${faqs.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${omitAnswer ? "" : escapeHtml(f.a)}</p></details>`).join("")}`;
 }
 
 function fixture(t, { broken = null, staticOne = false, flat = false } = {}) {
@@ -93,4 +94,12 @@ test("comparador detecta nós/perguntas duplicados, extras e resposta esperada a
   assert.match(result.errors.join("\n"), /pergunta esperada ausente do JSON-LD/);
   assert.match(result.errors.join("\n"), /pergunta extra no JSON-LD/);
   assert.match(result.errors.join("\n"), /resposta divergente/);
+});
+
+test("paridade reconhece entidades HTML emitidas pelo React SSR", () => {
+  const faqs = [{ q: "Atendem oxidação após queda d'água?", a: "Sim, avaliamos o dispositivo com oxidação após queda d'água e informamos o laudo." }];
+  const html = page(faqs);
+  assert.match(html, /d&#x27;água/);
+  assert.deepEqual(analyzeFaq(html, faqs).errors, []);
+  assert.deepEqual(analyzeFaq(html.replaceAll("&#x27;", "&#39;"), faqs).errors, []);
 });

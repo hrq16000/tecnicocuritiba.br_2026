@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { seoHead } from "@/lib/seo/routeHead";
 import { CATEGORIES } from "@/pages/hubs/categories";
 import { findLocal } from "@/pages/hubs/locais";
-import { categoryLocalBreadcrumbs, categoryLocalMeta } from "@/lib/categoryLocalContent";
+import { categoryLocalBreadcrumbs, categoryLocalMeta, localizedFaqs } from "@/lib/categoryLocalContent";
 import { ConsertoCelularLocalCity } from "@/pages/hubs/CategoryLocalTemplate";
 
 export const Route = createFileRoute("/conserto-celular/$local")({
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/conserto-celular/$local")({
         "Conserto de celular com coleta e entrega na região de Curitiba, diagnóstico em bancada e valor aprovado antes do reparo.",
       noindex: true,
       breadcrumbs: local ? categoryLocalBreadcrumbs(CATEGORIES.celular, local) : undefined,
+      faq: local ? localizedFaqs(CATEGORIES.celular, local).map((f) => ({ question: f.q, answer: f.a })) : undefined,
     });
   },
   component: ConsertoCelularLocalCity,

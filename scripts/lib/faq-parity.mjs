@@ -41,9 +41,15 @@ export function createFaqSource(dist) {
   return { staticPages, load };
 }
 
+// O React SSR escapa apóstrofos como &#x27;, além de entidades decimais.
+const entities = { nbsp: " ", amp: "&", quot: '"', apos: "'", lt: "<", gt: ">" };
+const decodeEntities = (s) => s.replace(/&(?:#(x[0-9a-f]+|[0-9]+)|(nbsp|amp|quot|apos|lt|gt));/gi, (raw, numeric, named) => {
+  if (named) return entities[named.toLowerCase()];
+  const cp = numeric[0].toLowerCase() === "x" ? Number.parseInt(numeric.slice(1), 16) : Number.parseInt(numeric, 10);
+  return cp <= 0x10ffff ? String.fromCodePoint(cp) : raw;
+});
 const norm = (s) =>
-  String(s ?? "")
-    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  decodeEntities(String(s ?? ""))
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 const flatten = (n) =>
