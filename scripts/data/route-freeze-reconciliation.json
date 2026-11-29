@@ -32,7 +32,7 @@
     },
     "src/routes/conserto-celular.$local.tsx": {
       "before": "b74e6c004a1f7ee6547293637ded81fc",
-      "after": "9cabfbb327b0089f7a5ad66c16dd327f",
+      "after": "4dc7b173c0a64f405b8041f581d3d9ac",
       "note": "Metadados SSR específicos adicionados; política noindex preservada.",
       "revisions": [
         {
@@ -41,12 +41,19 @@
           "after": "9cabfbb327b0089f7a5ad66c16dd327f",
           "intervention": "PR-86",
           "reason": "Paridade BreadcrumbList entre SSR, trilha visível e hidratação; preserva title, description, canonical self, noindex, rotas, catálogo e preços. Selo histórico permanece intacto."
+        },
+        {
+          "sourceCommit": "b84d4e7716478910117e6977c0e1e17a7965334f",
+          "before": "9cabfbb327b0089f7a5ad66c16dd327f",
+          "after": "4dc7b173c0a64f405b8041f581d3d9ac",
+          "intervention": "PR-86",
+          "reason": "Emitir FAQPage no SSR com as mesmas 5 perguntas e respostas visíveis por localidade; paridade integral 1:1 e BreadcrumbList aprovados no CI 46268782150. Title, description, canonical self, noindex, rotas, catálogo e preços intactos; comparação local das 380 perguntas e respostas, sem alteração textual. Revisão exata do hash, não publicação nem reselo."
         }
       ]
     },
     "src/routes/conserto-som.$local.tsx": {
       "before": "49e7094a9044abdef0dd722392bbb289",
-      "after": "aa4565ec7192d6849380aeb5ddf51d2c",
+      "after": "f458693032d570d255333bb5f351bad0",
       "note": "Metadados SSR específicos adicionados; política noindex preservada.",
       "revisions": [
         {
@@ -55,12 +62,19 @@
           "after": "aa4565ec7192d6849380aeb5ddf51d2c",
           "intervention": "PR-86",
           "reason": "Paridade BreadcrumbList entre SSR, trilha visível e hidratação; preserva title, description, canonical self, noindex, rotas, catálogo e preços. Selo histórico permanece intacto."
+        },
+        {
+          "sourceCommit": "b84d4e7716478910117e6977c0e1e17a7965334f",
+          "before": "aa4565ec7192d6849380aeb5ddf51d2c",
+          "after": "f458693032d570d255333bb5f351bad0",
+          "intervention": "PR-86",
+          "reason": "Emitir FAQPage no SSR com as mesmas 5 perguntas e respostas visíveis por localidade; paridade integral 1:1 e BreadcrumbList aprovados no CI 46268782150. Title, description, canonical self, noindex, rotas, catálogo e preços intactos; comparação local das 380 perguntas e respostas, sem alteração textual. Revisão exata do hash, não publicação nem reselo."
         }
       ]
     },
     "src/routes/conserto-tv.$local.tsx": {
       "before": "a94eb04d7eeb2fed971d92b708b1c5dc",
-      "after": "19df02944278bbf647db07e44b82893f",
+      "after": "39b10c47b1338eb99384fd5db598299d",
       "note": "Metadados SSR específicos adicionados; política noindex preservada.",
       "revisions": [
         {
@@ -69,12 +83,19 @@
           "after": "19df02944278bbf647db07e44b82893f",
           "intervention": "PR-86",
           "reason": "Paridade BreadcrumbList entre SSR, trilha visível e hidratação; preserva title, description, canonical self, noindex, rotas, catálogo e preços. Selo histórico permanece intacto."
+        },
+        {
+          "sourceCommit": "b84d4e7716478910117e6977c0e1e17a7965334f",
+          "before": "19df02944278bbf647db07e44b82893f",
+          "after": "39b10c47b1338eb99384fd5db598299d",
+          "intervention": "PR-86",
+          "reason": "Emitir FAQPage no SSR com as mesmas 5 perguntas e respostas visíveis por localidade; paridade integral 1:1 e BreadcrumbList aprovados no CI 46268782150. Title, description, canonical self, noindex, rotas, catálogo e preços intactos; comparação local das 380 perguntas e respostas, sem alteração textual. Revisão exata do hash, não publicação nem reselo."
         }
       ]
     },
     "src/routes/conserto-videogame.$local.tsx": {
       "before": "bb03263b07a74a054252b1c04f8253b9",
-      "after": "ba296368443e58ea5dc07c9fc855f5e2",
+      "after": "ace71d62ce3766a393a1434f683875e2",
       "note": "Metadados SSR específicos adicionados; política noindex preservada.",
       "revisions": [
         {
@@ -83,6 +104,13 @@
           "after": "ba296368443e58ea5dc07c9fc855f5e2",
           "intervention": "PR-86",
           "reason": "Paridade BreadcrumbList entre SSR, trilha visível e hidratação; preserva title, description, canonical self, noindex, rotas, catálogo e preços. Selo histórico permanece intacto."
+        },
+        {
+          "sourceCommit": "b84d4e7716478910117e6977c0e1e17a7965334f",
+          "before": "ba296368443e58ea5dc07c9fc855f5e2",
+          "after": "ace71d62ce3766a393a1434f683875e2",
+          "intervention": "PR-86",
+          "reason": "Emitir FAQPage no SSR com as mesmas 5 perguntas e respostas visíveis por localidade; paridade integral 1:1 e BreadcrumbList aprovados no CI 46268782150. Title, description, canonical self, noindex, rotas, catálogo e preços intactos; comparação local das 380 perguntas e respostas, sem alteração textual. Revisão exata do hash, não publicação nem reselo."
         }
       ]
     },
