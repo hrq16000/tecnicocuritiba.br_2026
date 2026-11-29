@@ -51,6 +51,11 @@ jobs:
         env:
           PW_CHANNEL: chrome
 
+      - name: Localidade pesquisável (390, 768 e 1440px)
+        run: npx playwright test --config=playwright.ci.config.ts e2e/whatsapp-funnel.spec.ts --grep "localidade pesquisável"
+        env:
+          PW_CHANNEL: chrome
+
       - name: Lighthouse CI (/empresas, mobile)
         run: npx --yes @lhci/cli@0.14.x autorun --config=lighthouserc.empresas.json
 

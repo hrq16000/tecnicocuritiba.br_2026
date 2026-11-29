@@ -48,6 +48,9 @@ test("navegação interna com host canônico carrega artigo sem recarregar o doc
   });
   await page.locator(`a[href="${target}"]`).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(expected.h1);
+  await expect(page).toHaveTitle(expected.title);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", expected.metaDescription);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://tecnico.curitiba.br" + target);
   expect(documentNavigations).toBe(0);
   expect(serverFunctions).toBeGreaterThan(0);
 });
