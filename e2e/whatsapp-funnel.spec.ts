@@ -160,6 +160,8 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   });
 
   test("botão flutuante abre o funil e evento preserva click_location", async ({ page }) => {
+    // Este teste verifica o clique/telemetria, não a animação infinita.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("domcontentloaded");
     await page.getByTestId("whatsapp-float").click();
@@ -174,13 +176,19 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     expect(opened?.payload.app_version).toBeTruthy();
   });
 
-  test("GA4 dispara wa_funnel_open com UTM payload", async ({ page }) => {
+  test("GA4 dispara wa_funnel_open com UTM payload", async ({ page, context }) => {
+    // O bootstrap SSR define window.gtag novamente. Observe a fila real
+    // do Consent Mode e impeça carga externa, sem substituir analytics.
+    await context.route("https://www.googletagmanager.com/**", (route) => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("networkidle");
     await openFunnel(page);
-    const calls = await page.evaluate(() => (window as unknown as { __gtagCalls: unknown[][] }).__gtagCalls);
-    const open = calls.find((c) => c[0] === "event" && c[1] === "wa_funnel_open");
+    const open = await page.evaluate(() => {
+      const calls = (window as unknown as { dataLayer: Array<ArrayLike<unknown>> }).dataLayer;
+      return calls.map((call) => Array.from(call)).find((c) => c[0] === "event" && c[1] === "wa_funnel_open");
+    });
     expect(open).toBeTruthy();
+    expect(open?.[2]).toMatchObject({ utm_source: "ci", utm_medium: "cpc", utm_campaign: "triage_v5_e2e" });
   });
 
   test("link 'Termos e Condições' resolve a rota pública /termos-e-condicoes", async ({ page }) => {
