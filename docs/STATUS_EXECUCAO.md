@@ -38,3 +38,17 @@ Registro incremental conforme AGENTS.md. Atualizar o delta ao retomar; evidênci
 - ALTERADO src/pages/Servicos.tsx
 - ALTERADO src/pages/servicos/ServicoCore.tsx
 - Reconciliar cada mudança com o histórico e a intervenção legítima, incluindo regras comerciais/preços; não resselar em lote. Nenhum arquivo funcional modificado neste delta.
+
+### Origem dos 20 drifts — 30/11/2026
+
+- Conferência incremental: nenhum dos vinte caminhos consta no diff integral da PR #86 (HEAD `a394de57a7e79cba1d771a5b3870e2a84d1b5ff6`). São mudanças preexistentes na base/histórico da main, não introduzidas pelo trabalho de localidade. Último commit localizado por arquivo na main:
+- [`b1d79bff`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/b1d79bffc8547f6adffc632bd49d0515f8ef1c47): `src/components/cidade/CidadeLandingLayout.tsx`.
+- [`1a22a3a8`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/1a22a3a829204db220694a8da943432ae7a9f95d): `src/components/home/HeroPremium.tsx`.
+- [`bfda0104`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/bfda0104976fbd03155ac99ef6bb8e692b56f71d): `src/components/servico/RespostasConversacionais.tsx`, `src/components/servico/ServicoLandingLayout.tsx`, `src/lib/conversacional.ts`, `src/pages/servicos/ServicoCore.tsx`.
+- [`5747f1c1`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/5747f1c1fdb98d6c35978ebfa68e803a3544eec4): `src/components/servico/SuporteEmpresarialBlocos.tsx`, `src/components/servico/SuporteModalidadesSection.tsx`, `src/lib/politicaComercial.ts`, `src/pages/PrecosEPoliticas.tsx`.
+- [`16106c47`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/16106c473a8d1bc8ac9811f3cfdbaefe01ac802c): `src/data/blogPostsContent.tsx`.
+- [`20ef2d5d`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/20ef2d5d8884c66220af9fb52f74ced6abbc279a): `src/lib/bairroLinks.ts`.
+- [`990b743a`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/990b743ab70f05c415578d5f11a38dc57e493a32): `src/lib/enrichmentStatus.ts`, `src/lib/fichaComercial.ts`, `src/lib/triagePreset.ts`, `src/pages/ArrumarPC.tsx`, `src/pages/Servicos.tsx`.
+- [`18ad18ec`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/18ad18ecefcfdd6cbdde03511c577f9a6ca33b61): `src/lib/funnel/triageConfig.ts`, `src/lib/funnel/triageMachine.ts`.
+- [`073e6402`](https://github.com/hrq16000/tecnicocuritiba.br_2026/commit/073e64023ed970a61b335f4aae0e207386656ce2): `src/lib/precosConfig.ts`.
+- Conclusão de escopo: manter a PR #86 e seu QA; a legitimação desses 20 drifts exige revisão dos responsáveis pelas mudanças originais, especialmente preços, modalidades, conteúdo comercial e triagem. Não resselar em lote, não desligar Freeze V2 e não elevar o teto LCP. Gate /empresas permanece separado. Sem alteração de runtime ou promoção de produção neste registro.
