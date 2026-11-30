@@ -12,3 +12,29 @@ Registro incremental conforme AGENTS.md. Atualizar o delta ao retomar; evidênci
 - PR #86 aberta, não integrada. Build bloqueado no passo Freeze V2 (20 drifts residuais registrados anteriormente); Lighthouse/E2E dependentes ficaram skipped. [Gate /empresas mobile](https://github.com/hrq16000/tecnicocuritiba.br_2026/actions/runs/46303563406) falhou; amostras anteriores 3544,68 / 3613,44 / 3540,62 ms contra o teto obrigatório de 3500 ms.
 - Próxima ação: identificar os drifts efetivos e reconciliar apenas alterações justificadas; medir /empresas e remover a causa de LCP sem reduzir threshold, sacrificar apresentação ou resselar alterações desconhecidas. Reexecutar somente gates afetados, validar merge e domínio oficial/produção. Preservar PRs #83–85 e não sobrepor trabalho paralelo.
 - Produção: sem confirmação de publicação da #86; não houve novo deploy nesta etapa. Rollback: manter a versão publicada anterior até aprovação de todos os gates. Não iniciar M1–M6 antes do fechamento visual.
+
+### Delta de diagnóstico dirigido — 30/11/2026
+
+- [Log do Lighthouse /empresas](https://github.com/hrq16000/tecnicocuritiba.br_2026/actions/runs/46303563406): 16/16 testes de SSR/CTAs e 3/3 testes de localidade (390/768/1440) passaram antes da falha LCP. O diagnóstico Playwright identificou o parágrafo da proposta de triagem empresarial (`P.text-muted-foreground.text-lg.mb-6`) como maior elemento visível, não uma fotografia. Investigar caminho crítico de estilos/fontes/SSR, sem esconder texto nem reduzir legibilidade. LCP do diagnóstico sem throttling não deve ser confundido com o gate Lighthouse de 3500 ms.
+- [Artefato freeze-v2-drift](https://github.com/hrq16000/tecnicocuritiba.br_2026/actions/runs/46303563303/artifacts/15327418204): 20 mudanças públicas sem registro no selo. Lista íntegra registrada no log:
+- ALTERADO src/components/cidade/CidadeLandingLayout.tsx
+- ALTERADO src/components/home/HeroPremium.tsx
+- ADICIONADO src/components/servico/RespostasConversacionais.tsx
+- ALTERADO src/components/servico/ServicoLandingLayout.tsx
+- ALTERADO src/components/servico/SuporteEmpresarialBlocos.tsx
+- ALTERADO src/components/servico/SuporteModalidadesSection.tsx
+- ALTERADO src/data/blogPostsContent.tsx
+- ALTERADO src/lib/bairroLinks.ts
+- ADICIONADO src/lib/conversacional.ts
+- ADICIONADO src/lib/enrichmentStatus.ts
+- ALTERADO src/lib/fichaComercial.ts
+- ALTERADO src/lib/funnel/triageConfig.ts
+- ALTERADO src/lib/funnel/triageMachine.ts
+- ALTERADO src/lib/politicaComercial.ts
+- ALTERADO src/lib/precosConfig.ts
+- ALTERADO src/lib/triagePreset.ts
+- ALTERADO src/pages/ArrumarPC.tsx
+- ALTERADO src/pages/PrecosEPoliticas.tsx
+- ALTERADO src/pages/Servicos.tsx
+- ALTERADO src/pages/servicos/ServicoCore.tsx
+- Reconciliar cada mudança com o histórico e a intervenção legítima, incluindo regras comerciais/preços; não resselar em lote. Nenhum arquivo funcional modificado neste delta.
