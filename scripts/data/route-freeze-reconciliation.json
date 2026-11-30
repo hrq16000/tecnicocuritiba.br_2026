@@ -726,6 +726,20 @@
         "qa": "Blobs idênticos entre main e candidato e hashes do relatório CI conferidos. Diff desde o selo e uso no template revisados; unidade e integração do candidato aprovadas. Interlink existente e catálogo de regiões têm blobs iguais em main/candidato. Não aprova publicação ou novo conteúdo/alterações de coorte; Freeze global, E2E e LCP seguem HOLD.",
         "absence": "Ausente no selo; já existente em main; before omitido deliberadamente."
       }
+    },
+    "src/components/cidade/CidadeLandingLayout.tsx": {
+      "before": "34fe1c489e508f6076de85d71abab86f",
+      "after": "df8fffd5310b3944ac8b0c5072fd341d",
+      "note": "R21 · revisão individual de interligação territorial já integrada à main. O delta desde o selo acrescenta quatro destinos de diagnóstico e até seis páginas de cidades já cadastradas (exclui a própria cidade). Sem mudança de CTA, preço, schema, canonical, modalidade, coorte, identidade ou fonte de dados comercial.",
+      "review": {
+        "sourceCommit": "b1d79bffc8547f6adffc632bd49d0515f8ef1c47",
+        "comparisonBase": "738b27743c38810640d2d29433668961660361c6",
+        "candidateCommit": "a394de57a7e79cba1d771a5b3870e2a84d1b5ff6",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15327418204,
+        "ciRun": 46303563303,
+        "qa": "Hash pré-commit igual ao selo; blob pós-commit idêntico à main e candidato, diff integral limitado ao interlink, 11 slugs de cidades iguais na main/candidato. 15/15 rotas existentes e declaradas com caminho exato sem redirect. Interlink local, E-E-A-T em 40 páginas e orphan-trend sem regressão aprovados no CI citado. Nenhuma alteração de runtime nesta revisão. Não constitui aprovação de E2E, LCP, Freeze global ou produção."
+      }
     }
   }
 }
