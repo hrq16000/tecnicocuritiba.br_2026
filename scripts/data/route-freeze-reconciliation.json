@@ -8,7 +8,7 @@
   "files": {
     "src/routes/__root.tsx": {
       "before": "67cde857336531ad4af5aa038bab6541",
-      "after": "c54d13eda7370255ce5e0c5e4de40f18",
+      "after": "3c620764136143d708a137b9ad1c6c83",
       "note": "Título e descrições de fallback separados dos metadados da home.",
       "revisions": [
         {
@@ -17,6 +17,13 @@
           "after": "c54d13eda7370255ce5e0c5e4de40f18",
           "intervention": "INT-2026-10-27-001",
           "reason": "Remover promessa de atendimento no mesmo dia do alt OpenGraph, sem alterar title/description/canonical/robots."
+        },
+        {
+          "sourceCommit": "b0b50a1b2e3050848dc30f55b249ead6f7378bc7",
+          "before": "c54d13eda7370255ce5e0c5e4de40f18",
+          "after": "3c620764136143d708a137b9ad1c6c83",
+          "intervention": "PR-85",
+          "reason": "Corrigir exclusivamente og:image:height de 630 para 640, dimensão IHDR comprovada no PNG versionado (1200×640). Sem mudança de URL, canonical, robots, título, descrição, conteúdo, privacidade ou funil."
         }
       ]
     },
