@@ -4,6 +4,9 @@
 # limites de lighthouserc.empresas.json. O status de JSON-LD (Service + FAQPage)
 # é validado pelos specs Playwright de /empresas, executados no mesmo job — o
 # JSON-LD é injetado na hidratação e o Lighthouse não o audita de forma dura.
+# /empresas é uma landing noindex, follow por contrato. A auditoria de
+# indexabilidade fica no E2E obrigatório (SSR + hidratação + canonical único);
+# o Lighthouse exige os mesmos limites das demais auditorias SEO e performance.
 name: lighthouse-empresas
 
 on:
@@ -45,6 +48,11 @@ jobs:
 
       - name: JSON-LD, CTAs e dedupe da /empresas (E2E)
         run: npx playwright test --config=playwright.ci.config.ts e2e/empresas-landing.spec.ts e2e/empresas-mobile-ctas.spec.ts e2e/problema-ssr-regression.spec.ts
+        env:
+          PW_CHANNEL: chrome
+
+      - name: Localidade pesquisável (390, 768 e 1440px)
+        run: npx playwright test --config=playwright.ci.config.ts e2e/whatsapp-funnel.spec.ts --grep "localidade pesquisável"
         env:
           PW_CHANNEL: chrome
 

@@ -207,6 +207,15 @@ const FAQ = () => {
           <div className="absolute top-1/4 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
           <div className="container mx-auto relative z-10">
             <div className="max-w-3xl mx-auto">
+              <div className="mb-8 space-y-3 text-muted-foreground leading-relaxed">
+                <h2 className="text-xl font-bold text-foreground">Encontre a resposta para o seu caso</h2>
+                <p>
+                  Comece pelo tema que mais se aproxima do problema. Se o computador está lento, consulte manutenção e upgrades antes de decidir pela formatação. Para arquivos importantes, confira as orientações sobre backup e recuperação de dados. Em situações que envolvem rede ou equipamentos de trabalho, veja as opções de atendimento e suporte empresarial.
+                </p>
+                <p>
+                  Abra cada pergunta para ler a resposta completa. As condições dependem do diagnóstico e do tipo de serviço; confirme o caso específico durante a triagem.
+                </p>
+              </div>
               {faqCategories.map((category, catIndex) => (
                 <div key={catIndex} className="mb-10 stagger-item" style={{ animationDelay: `${catIndex * 120}ms` }}>
                   <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4 reveal-text">
@@ -233,7 +242,7 @@ const FAQ = () => {
                         <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent hover:no-underline py-4">
                           {item.question}
                         </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground pb-4">
+                        <AccordionContent forceMount className="text-muted-foreground pb-4">
                           {item.answer}
                         </AccordionContent>
                       </AccordionItem>

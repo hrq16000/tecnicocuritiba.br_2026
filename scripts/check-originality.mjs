@@ -30,6 +30,7 @@
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ACTIVE_SITEMAPS } from "./lib/curated-urls.mjs";
+import { readRenderedMainText } from "./lib/rendered-main-text.mjs";
 
 const args = process.argv.slice(2);
 const REPORT_ONLY = args.includes("--report");
@@ -142,43 +143,31 @@ if (STATIC_MODE) {
   }
 } else {
   // Modo renderizado: sobe o servidor de paridade e lê o <main> após hidratação.
-  const { spawn } = await import("node:child_process");
   const { chromium } = await import("playwright");
-  const port = Number(process.env.ORIGINALITY_PORT || 4187);
-  if (!existsSync(path.join(DIST, "route-manifest.json"))) {
-    const { spawnSync } = await import("node:child_process");
-    spawnSync(process.execPath, ["scripts/generate-route-manifest.mjs", DIST], { stdio: "ignore" });
-  }
-  const server = spawn(process.execPath, ["scripts/serve-dist.mjs", String(port), DIST], { stdio: "ignore" });
-  const base = `http://127.0.0.1:${port}`;
-  const ready = async () => {
-    for (let i = 0; i < 40; i++) {
-      try {
-        const r = await fetch(`${base}/`);
-        if (r.ok) return true;
-      } catch {}
-      await new Promise((r) => setTimeout(r, 250));
-    }
-    return false;
-  };
-  if (!(await ready())) {
-    server.kill("SIGKILL");
-    console.error("BLOQUEADO: servidor de paridade não subiu para o gate de originalidade.");
+  const { startOriginalityPreview } = await import("./lib/originality-preview.mjs");
+  let preview;
+  try {
+    preview = await startOriginalityPreview(DIST, {
+      port: process.env.ORIGINALITY_PORT ? Number(process.env.ORIGINALITY_PORT) : 0,
+    });
+  } catch (err) {
+    console.error(`BLOQUEADO: servidor de paridade não subiu para o gate de originalidade: ${err.message}`);
     process.exit(REPORT_ONLY ? 0 : 1);
   }
+  const { base } = preview;
   let browser;
   try {
     browser = await chromium.launch();
   } catch (err) {
-    server.kill("SIGKILL");
+    await preview.close();
     console.error(
       `BLOQUEADO: navegador do Playwright indisponível (${String(err).split("\n")[0]}).\n` +
         `Rode "npx playwright install --with-deps chromium" ou use --static --report para um relatório aproximado.`,
     );
     process.exit(REPORT_ONLY ? 0 : 1);
   }
-  const page = await browser.newPage({ viewport: { width: 1280, height: 1400 } });
   try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 1400 } });
     for (const p of curated) {
       const res = await page.goto(`${base}${p}`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => null);
       if (!res || res.status() >= 400) {
@@ -187,7 +176,7 @@ if (STATIC_MODE) {
       }
       await page.waitForSelector("main", { timeout: 15000 }).catch(() => null);
       const text = await page
-        .evaluate(() => (document.querySelector("main") || document.body)?.innerText || "")
+        .evaluate(readRenderedMainText)
         .catch(() => "");
       if (!text.trim()) {
         missing.push(p);
@@ -196,8 +185,7 @@ if (STATIC_MODE) {
       pushPage(p, text.replace(/\s+/g, " ").trim());
     }
   } finally {
-    await browser.close();
-    server.kill("SIGKILL");
+    try { await browser.close(); } finally { await preview.close(); }
   }
 }
 

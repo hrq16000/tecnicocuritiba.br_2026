@@ -1,6 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { seoHead } from "@/lib/seo/routeHead";
+import { seoHead as baseSeoHead } from "@/lib/seo/routeHead";
+import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
 import PrecosEPoliticas from "@/pages/PrecosEPoliticas";
+
+// Complemento restrito a esta página. O bloco seo:auto abaixo continua gerado.
+const seoHead = (input: Parameters<typeof baseSeoHead>[0]) => {
+  const head = baseSeoHead(input);
+  const url = absoluteUrl(input.path);
+  return {
+    ...head,
+    scripts: [
+      ...head.scripts,
+      {
+        type: "application/ld+json",
+        "data-schema-key": "web-page",
+        "data-static-jsonld": "1",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${url}#webpage`,
+          url,
+          name: input.title,
+          description: input.description,
+          isPartOf: { "@id": `${siteConfig.baseUrl}/#website` },
+          about: { "@id": `${siteConfig.baseUrl}/#organization` },
+          inLanguage: "pt-BR",
+        }),
+      },
+    ],
+  };
+};
 
 export const Route = createFileRoute("/precos-e-politicas")({
   /* seo:auto-start */

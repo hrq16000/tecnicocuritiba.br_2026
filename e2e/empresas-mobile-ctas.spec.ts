@@ -27,6 +27,48 @@ const gaEvents = (page: Page) =>
     }),
   );
 
+test("diagnostic: identifies the largest contentful paint candidate", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as {
+      __lcpDiagnostics?: Array<Record<string, unknown>>;
+    };
+    w.__lcpDiagnostics = [];
+    const observer = new PerformanceObserver((list) => {
+      for (const raw of list.getEntries()) {
+        const entry = raw as PerformanceEntry & {
+          element?: Element | null;
+          size?: number;
+          url?: string;
+        };
+        const element = entry.element ?? null;
+        const rect = element?.getBoundingClientRect();
+        w.__lcpDiagnostics?.push({
+          startTime: Math.round(entry.startTime),
+          size: entry.size ?? null,
+          tag: element?.tagName ?? null,
+          id: element?.id ?? null,
+          className: typeof element?.className === "string" ? element.className : null,
+          text: element?.textContent?.trim().replace(/\s+/g, " ").slice(0, 140) ?? null,
+          position: element ? getComputedStyle(element).position : null,
+          rect: rect
+            ? { width: Math.round(rect.width), height: Math.round(rect.height), top: Math.round(rect.top) }
+            : null,
+          url: entry.url ?? null,
+        });
+      }
+    });
+    observer.observe({ type: "largest-contentful-paint", buffered: true });
+  });
+
+  await page.goto("/empresas", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(2500);
+  const entries = await page.evaluate(
+    () => (window as unknown as { __lcpDiagnostics?: Array<Record<string, unknown>> }).__lcpDiagnostics ?? [],
+  );
+  console.log("[lcp-diagnostic]", JSON.stringify(entries));
+  expect(entries.length).toBeGreaterThan(0);
+});
+
 async function abrirLanding(page: Page) {
   await page.goto("/empresas");
   await page.waitForLoadState("domcontentloaded");
@@ -34,6 +76,22 @@ async function abrirLanding(page: Page) {
   if (await aceitar.isVisible().catch(() => false)) await aceitar.click();
   await page.waitForTimeout(300);
 }
+
+test("mobile: conteúdo da primeira dobra não recebe animação de entrada após hidratar", async ({ page }) => {
+  await page.goto("/empresas", { waitUntil: "domcontentloaded" });
+  const heading = page.getByRole("heading", { name: "Necessidades empresariais mais comuns" });
+  await expect(heading).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  // Não basta toBeVisible: opacity:0 ainda é considerado visível pelo Playwright.
+  expect(await heading.evaluate((el) => el.closest(".anim-fade-up, .anim-fade-in, .anim-fade-soft") === null)).toBe(true);
+  expect(await heading.evaluate((el) => {
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      if (Number(getComputedStyle(node).opacity) < 1) return false;
+    }
+    return true;
+  })).toBe(true);
+  await expect(page.getByRole("heading", { name: "Rede e Wi-Fi instáveis" })).toBeVisible();
+});
 
 test("mobile: CTA de WhatsApp é tocável e não existe botão de ligar", async ({ page }) => {
   const erros: string[] = [];

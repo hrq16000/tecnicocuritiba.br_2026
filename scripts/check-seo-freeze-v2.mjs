@@ -71,6 +71,12 @@ const relatorio = {
     ? ["intervention event", "timestamp", "URL", "diff", "motivo", "coorte afetada", "novo freeze versionado"]
     : [],
   diffs,
+  // Evidence for review; does not change declaration or reconciliation rules.
+  naoRegistrados: naoRegistrados.map((d) => ({
+    ...d,
+    hashAntes: antes[d.arquivo]?.hash ?? null,
+    hashAtual: atual[d.arquivo]?.hash ?? null,
+  })),
 };
 
 mkdirSync(path.dirname(OUT), { recursive: true });
@@ -85,6 +91,7 @@ console.log(`  PUBLIC_CHANGE não registrado ${naoRegistrados.length}`);
 if (naoRegistrados.length) {
   console.error("\n🚨 PRE_D14_PUBLIC_INTERVENTION_DETECTED");
   for (const d of naoRegistrados.slice(0, 20)) console.error(`  • ${d.tipo} ${d.arquivo}`);
+  if (naoRegistrados.length > 20) console.error(`  … mais ${naoRegistrados.length - 20}; inventário completo em reports/freeze-v2-drift.json`);
   console.error("\nNão atualize o baseline em silêncio. Registre o evento em scripts/lib/intervencoes.mjs,");
   console.error("rode npm run intervencao:registrar e reselo com npm run freeze:v2.");
   process.exit(1);

@@ -12,10 +12,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { CURATED_PATHS } from "./lib/curated-urls.mjs";
 
 const LEDGER = "public/intervencoes-d0.json";
-// Atualizado em 2026-08-25 (INT-2026-08-25-003): o interlinking do template de
-// bairro alcançou as 26 URLs /bairros/* curadas, migrando-as de descoberta
-// indireta para intervenção direta. Total permanece 130.
-const ESPERADO = { CLEAN_COHORT: 91, INTERVENTION_COHORT: 28, INDIRECT_DISCOVERY_COHORT: 11 };
+// O selo histórico registra INT-2026-08-25-001..005. O evento 005 transferiu
+// /tecnico-informatica-curitiba de descoberta indireta para intervenção direta.
+// A partição é congelada em 91/29/10; não alteramos o ledger nem seu selo.
+const ESPERADO = { CLEAN_COHORT: 91, INTERVENTION_COHORT: 29, INDIRECT_DISCOVERY_COHORT: 10 };
 
 if (!existsSync(LEDGER)) {
   console.error(`❌ Ledger ausente (${LEDGER}). Rode: npm run intervencao:registrar`);
@@ -31,6 +31,17 @@ const coortes = {
   INTERVENTION_COHORT: (ledger.coortes?.INTERVENTION_COHORT?.urls ?? []).map(url),
   INDIRECT_DISCOVERY_COHORT: (ledger.coortes?.INDIRECT_DISCOVERY_COHORT?.urls ?? []).map(url),
 };
+
+// Além da contagem, confira identidade com os eventos históricos registrados.
+// Uma URL que sofreu intervenção direta não pode permanecer na coorte indireta.
+const eventos = (ledger.eventos ?? []).filter((e) => e.tipo === "PUBLIC_INTERVENTION");
+const diretas = new Set(eventos.flatMap((e) => e.urlsDiretas ?? []));
+const indiretas = new Set(eventos.flatMap((e) => e.urlsIndiretas ?? []).filter((u) => !diretas.has(u)));
+for (const [nome, esperadas] of [["INTERVENTION_COHORT", diretas], ["INDIRECT_DISCOVERY_COHORT", indiretas]]) {
+  const urls = new Set(coortes[nome]);
+  for (const u of esperadas) if (!urls.has(u)) erros.push(`${nome}: URL registrada nos eventos ausente na coorte: ${u}`);
+  for (const u of urls) if (!esperadas.has(u)) erros.push(`${nome}: URL sem respaldo nos eventos: ${u}`);
+}
 
 const pertence = new Map();
 for (const [nome, urls] of Object.entries(coortes)) {
@@ -58,4 +69,4 @@ if (erros.length) {
   for (const e of erros) console.error(`  • ${e}`);
   process.exit(1);
 }
-console.log("✅ 91 + 28 + 11 = 130 — coortes íntegras e mutuamente exclusivas.");
+console.log("✅ 91 + 29 + 10 = 130 — coortes íntegras e mutuamente exclusivas.");

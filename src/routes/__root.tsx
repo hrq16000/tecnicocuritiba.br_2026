@@ -11,6 +11,7 @@ import appCss from "@/styles.css?url";
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
 import { RouteLoader } from "@/components/RouteLoader";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { GTAG_DEFERRED_LOADER } from "@/lib/gtagDeferredLoader";
 
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const GeoAutoDetect = lazy(() => import("@/components/GeoAutoDetect").then((m) => ({ default: m.GeoAutoDetect })));
@@ -52,12 +53,7 @@ try {
 gtag('js', new Date());
 gtag('config', 'G-B9VPHCZC10', { anonymize_ip: true });
 gtag('config', 'AW-17892118207');
-(window.requestIdleCallback || function(cb){ return setTimeout(cb, 1800); })(function(){
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-B9VPHCZC10';
-  document.head.appendChild(s);
-});
+${GTAG_DEFERRED_LOADER}
 `;
 
 const GOOGLE_FONTS_HREF =

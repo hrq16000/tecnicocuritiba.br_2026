@@ -1,11 +1,15 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { seoHead } from "@/lib/seo/routeHead";
 import { getBlogPostMeta } from "@/lib/seo/blogPostsMeta";
 import BlogPost from "@/pages/BlogPost";
+import { resolveRedirect } from "@/lib/redirectMatrix";
 
 export const Route = createFileRoute("/blog/$slug")({
   // Fail-closed: artigo fora da lista aprovada responde 404 HTTP real (nunca 200 + noindex).
-  beforeLoad: ({ params }) => {
+  beforeLoad: ({ params, location }) => {
+    // Aliases históricos declarados preservam link equity sem publicar artigos em revisão.
+    const target = resolveRedirect(`/blog/${params.slug}`);
+    if (target) throw redirect({ href: `${target}${location.searchStr ?? ""}`, statusCode: 301 });
     if (!getBlogPostMeta(params.slug)) throw notFound();
   },
 

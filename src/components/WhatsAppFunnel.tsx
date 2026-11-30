@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import * as Icons from "lucide-react";
+import { resolveEquipmentIcon } from "@/components/funnel/equipmentIcons";
 import { ArrowRight, ArrowLeft, CheckCircle2, Lock, MessageCircle, Copy, ExternalLink, AlertCircle } from "lucide-react";
 import { trackCTAClick } from "@/lib/analytics";
 import {
@@ -230,6 +230,7 @@ export const WhatsAppFunnel = () => {
     doPulse();
     const delay = REDUCED_MOTION ? 0 : 420;
     advanceTimer.current = setTimeout(() => {
+      advanceTimer.current = null;
       setStep((s) => Math.min(s + 1, totalSteps - 1));
       setInvalidField(null);
       setInvalidReason(null);
@@ -257,8 +258,9 @@ export const WhatsAppFunnel = () => {
   }, []);
 
   const handleNext = useCallback(() => {
-    clearTimers();
+    // Um toque durante o autoavanço não pode cancelar o timer que libera a etapa.
     if (isTransitioning.current) return;
+    clearTimers();
     const v = validateStep(step, answers);
     if (!v.ok) {
       playErrorBeep();
@@ -281,6 +283,9 @@ export const WhatsAppFunnel = () => {
       const name = getStepName(step, nextAnswers);
       if (!AUTO_ADVANCE_STEPS.includes(name)) return;
       if (!validateStep(step, nextAnswers).ok) return;
+      // Seleções repetidas mantêm o avanço pendente. Cancelamentos deliberados
+      // (Voltar, fechar, trocar ramo) continuam nos seus handlers próprios.
+      if (isTransitioning.current) return;
       clearTimers();
       advance();
     },
@@ -824,6 +829,11 @@ export const WhatsAppFunnel = () => {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         data-triage="1"
+        onEscapeKeyDown={(event) => {
+          if (event.target instanceof HTMLElement && event.target.closest("[data-localidade-search]")) {
+            event.preventDefault();
+          }
+        }}
         className="z-[120] w-[calc(100vw-1.5rem)] max-w-[600px] max-h-[92dvh] gap-0 overflow-hidden p-0 sm:w-full"
       >
         {/* Cabeçalho fixo compacto */}
@@ -983,7 +993,7 @@ export const WhatsAppFunnel = () => {
                     <p className="text-sm font-medium">Qual o equipamento?</p>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {EQUIPMENTS.map((eq) => {
-                        const Icon = (Icons[eq.icon as keyof typeof Icons] || Icons.HelpCircle) as React.ComponentType<{ className?: string }>;
+                        const Icon = resolveEquipmentIcon(eq.icon);
                         const active = answers.equipment === eq.id;
                         return (
                           <button

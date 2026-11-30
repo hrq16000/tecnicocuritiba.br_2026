@@ -4,11 +4,11 @@
   "reviewedSourceCommit": "6ef7ab4567de0920ec918c8c834635ec64a96f66",
   "comparisonBase": "07d3b0da0773047c0581328c725c2995bb35971b",
   "reviewedAt": "2026-10-27",
-  "scope": "Reconciliação das 12 rotas alteradas no histórico após o freeze. O selo histórico permanece intacto; hashes futuros diferentes continuam bloqueados. Revisões aprovadas de metadata mantêm a cadeia de hashes e o motivo da intervenção.",
+  "scope": "Reconciliação das 12 rotas alteradas no histórico após o freeze. O selo histórico permanece intacto; hashes futuros diferentes continuam bloqueados. Revisões aprovadas de metadata mantêm a cadeia de hashes e o motivo da intervenção. Revisão individual pós-janela de quatro arquivos do seletor/funil na PR #86: apenas hashes comprovados, sem reclassificação de coorte ou aprovação de publicação. Não se aplica aos demais drifts. Revisão adicional pós-janela apenas de Contato.tsx e wifiTvBairroData.ts, com comparação integral desde o selo, proveniência e hashes do CI; os demais drifts seguem bloqueados.",
   "files": {
     "src/routes/__root.tsx": {
       "before": "67cde857336531ad4af5aa038bab6541",
-      "after": "c54d13eda7370255ce5e0c5e4de40f18",
+      "after": "fd1bfa4d60b841ae325a1330fbe8f64c",
       "note": "Título e descrições de fallback separados dos metadados da home.",
       "revisions": [
         {
@@ -17,6 +17,20 @@
           "after": "c54d13eda7370255ce5e0c5e4de40f18",
           "intervention": "INT-2026-10-27-001",
           "reason": "Remover promessa de atendimento no mesmo dia do alt OpenGraph, sem alterar title/description/canonical/robots."
+        },
+        {
+          "sourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+          "before": "c54d13eda7370255ce5e0c5e4de40f18",
+          "after": "fd1bfa4d60b841ae325a1330fbe8f64c",
+          "reason": "R21: revisão exata da extração do loader externo de tags Google; nenhuma mudança de consentimento, configuração ou metadata. Selo histórico e limites mantidos.",
+          "review": {
+            "sourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+            "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+            "candidateCommit": "1959d927b772d2c9aa2bf7e2b203c7c75c233cad",
+            "freezeArtifact": 15316437603,
+            "ciRun": 46276460093,
+            "qa": "Diff integral do root preserva Consent Mode v2, defaults e atualização LGPD, IDs/configs, metadata, lock de rotas, links e demais scripts. VM do bootstrap exato: default denied, grant salvo, fila wa_click, load + 1000 ms, pointer/touch/keydown, deadline 2500 ms, readyState complete, script preexistente, limpeza e deduplicação. Fixture fail-closed 3/3. Não constitui homologação de analytics real, desempenho ou publicação; LH 3536–3579 ms permanece HOLD."
+          }
         }
       ]
     },
@@ -32,32 +46,105 @@
     },
     "src/routes/conserto-celular.$local.tsx": {
       "before": "b74e6c004a1f7ee6547293637ded81fc",
-      "after": "f8780ead367bd5b0ad189faf4d94dba7",
-      "note": "Metadados SSR específicos adicionados; política noindex preservada."
+      "after": "4dc7b173c0a64f405b8041f581d3d9ac",
+      "note": "Metadados SSR específicos adicionados; política noindex preservada.",
+      "revisions": [
+        {
+          "sourceCommit": "82fcf416c21a223ebc93eb00a589b65bc0cebe13",
+          "before": "f8780ead367bd5b0ad189faf4d94dba7",
+          "after": "9cabfbb327b0089f7a5ad66c16dd327f",
+          "intervention": "PR-86",
+          "reason": "Paridade BreadcrumbList entre SSR, trilha visível e hidratação; preserva title, description, canonical self, noindex, rotas, catálogo e preços. Selo histórico permanece intacto."
+        },
+        {
+          "sourceCommit": "b84d4e7716478910117e6977c0e1e17a7965334f",
+          "before": "9cabfbb327b0089f7a5ad66c16dd327f",
+          "after": "4dc7b173c0a64f405b8041f581d3d9ac",
+          "intervention": "PR-86",
+          "reason": "Emitir FAQPage no SSR com as mesmas 5 perguntas e respostas visíveis por localidade; paridade integral 1:1 e BreadcrumbList aprovados no CI 46268782150. Title, description, canonical self, noindex, rotas, catálogo e preços intactos; comparação local das 380 perguntas e respostas, sem alteração textual. Revisão exata do hash, não publicação nem reselo."
+        }
+      ]
     },
     "src/routes/conserto-som.$local.tsx": {
       "before": "49e7094a9044abdef0dd722392bbb289",
-      "after": "012ed2ce5bcfba4e614f43260c39ea31",
-      "note": "Metadados SSR específicos adicionados; política noindex preservada."
+      "after": "f458693032d570d255333bb5f351bad0",
+      "note": "Metadados SSR específicos adicionados; política noindex preservada.",
+      "revisions": [
+        {
+          "sourceCommit": "82fcf416c21a223ebc93eb00a589b65bc0cebe13",
+          "before": "012ed2ce5bcfba4e614f43260c39ea31",
+          "after": "aa4565ec7192d6849380aeb5ddf51d2c",
+          "intervention": "PR-86",
+          "reason": "Paridade BreadcrumbList entre SSR, trilha visível e hidratação; preserva title, description, canonical self, noindex, rotas, catálogo e preços. Selo histórico permanece intacto."
+        },
+        {
+          "sourceCommit": "b84d4e7716478910117e6977c0e1e17a7965334f",
+          "before": "aa4565ec7192d6849380aeb5ddf51d2c",
+          "after": "f458693032d570d255333bb5f351bad0",
+          "intervention": "PR-86",
+          "reason": "Emitir FAQPage no SSR com as mesmas 5 perguntas e respostas visíveis por localidade; paridade integral 1:1 e BreadcrumbList aprovados no CI 46268782150. Title, description, canonical self, noindex, rotas, catálogo e preços intactos; comparação local das 380 perguntas e respostas, sem alteração textual. Revisão exata do hash, não publicação nem reselo."
+        }
+      ]
     },
     "src/routes/conserto-tv.$local.tsx": {
       "before": "a94eb04d7eeb2fed971d92b708b1c5dc",
-      "after": "ede64e5b9150377daa215e64090f3d44",
-      "note": "Metadados SSR específicos adicionados; política noindex preservada."
+      "after": "39b10c47b1338eb99384fd5db598299d",
+      "note": "Metadados SSR específicos adicionados; política noindex preservada.",
+      "revisions": [
+        {
+          "sourceCommit": "82fcf416c21a223ebc93eb00a589b65bc0cebe13",
+          "before": "ede64e5b9150377daa215e64090f3d44",
+          "after": "19df02944278bbf647db07e44b82893f",
+          "intervention": "PR-86",
+          "reason": "Paridade BreadcrumbList entre SSR, trilha visível e hidratação; preserva title, description, canonical self, noindex, rotas, catálogo e preços. Selo histórico permanece intacto."
+        },
+        {
+          "sourceCommit": "b84d4e7716478910117e6977c0e1e17a7965334f",
+          "before": "19df02944278bbf647db07e44b82893f",
+          "after": "39b10c47b1338eb99384fd5db598299d",
+          "intervention": "PR-86",
+          "reason": "Emitir FAQPage no SSR com as mesmas 5 perguntas e respostas visíveis por localidade; paridade integral 1:1 e BreadcrumbList aprovados no CI 46268782150. Title, description, canonical self, noindex, rotas, catálogo e preços intactos; comparação local das 380 perguntas e respostas, sem alteração textual. Revisão exata do hash, não publicação nem reselo."
+        }
+      ]
     },
     "src/routes/conserto-videogame.$local.tsx": {
       "before": "bb03263b07a74a054252b1c04f8253b9",
-      "after": "dfc8704344df5275c9590ff516d05902",
-      "note": "Metadados SSR específicos adicionados; política noindex preservada."
+      "after": "ace71d62ce3766a393a1434f683875e2",
+      "note": "Metadados SSR específicos adicionados; política noindex preservada.",
+      "revisions": [
+        {
+          "sourceCommit": "82fcf416c21a223ebc93eb00a589b65bc0cebe13",
+          "before": "dfc8704344df5275c9590ff516d05902",
+          "after": "ba296368443e58ea5dc07c9fc855f5e2",
+          "intervention": "PR-86",
+          "reason": "Paridade BreadcrumbList entre SSR, trilha visível e hidratação; preserva title, description, canonical self, noindex, rotas, catálogo e preços. Selo histórico permanece intacto."
+        },
+        {
+          "sourceCommit": "b84d4e7716478910117e6977c0e1e17a7965334f",
+          "before": "ba296368443e58ea5dc07c9fc855f5e2",
+          "after": "ace71d62ce3766a393a1434f683875e2",
+          "intervention": "PR-86",
+          "reason": "Emitir FAQPage no SSR com as mesmas 5 perguntas e respostas visíveis por localidade; paridade integral 1:1 e BreadcrumbList aprovados no CI 46268782150. Title, description, canonical self, noindex, rotas, catálogo e preços intactos; comparação local das 380 perguntas e respostas, sem alteração textual. Revisão exata do hash, não publicação nem reselo."
+        }
+      ]
     },
     "src/routes/marcas.$slug.tsx": {
       "before": "42a634b2b0211ffbb19926c74bfc2cfd",
-      "after": "5d81b9e3471ce7740cde98ffd2ef532c",
-      "note": "Metadados SSR específicos adicionados; política noindex preservada."
+      "after": "ac6e508fa0e38673d6d1ed33ef6f695b",
+      "note": "Metadados SSR específicos adicionados; política noindex preservada.",
+      "revisions": [
+        {
+          "sourceCommit": "ae4e56439b343c946fda45688299c6d37ffca78a",
+          "before": "5d81b9e3471ce7740cde98ffd2ef532c",
+          "after": "ac6e508fa0e38673d6d1ed33ef6f695b",
+          "intervention": "PR-86",
+          "reason": "Carregar catálogo sob demanda, preservando metadados, política de indexação, redirects e 404. Build e 13 E2E aprovados na auditoria 46199257615; selo histórico intacto, homologação completa continua obrigatória."
+        }
+      ]
     },
     "src/routes/problemas.$slug.tsx": {
       "before": "b35d15d9c5b94927007d06e9433039cb",
-      "after": "0b3c9827b2ade5a8f427f6e69a7b337f",
+      "after": "e2693088a640e7a63acf297bf69fb358",
       "note": "Metadados SSR específicos adicionados; política noindex preservada.",
       "revisions": [
         {
@@ -73,12 +160,19 @@
           "after": "0b3c9827b2ade5a8f427f6e69a7b337f",
           "intervention": "INT-2026-10-27-002",
           "reason": "Loader busca apenas o artigo via Server Function; base editorial não é necessária no cliente."
+        },
+        {
+          "sourceCommit": "657e45e46b9426bbd75470e953b8c24aa99f43cf",
+          "before": "0b3c9827b2ade5a8f427f6e69a7b337f",
+          "after": "e2693088a640e7a63acf297bf69fb358",
+          "intervention": "PR-86",
+          "reason": "Carregar índice editorial apenas na rota e derivar head dos mesmos campos do artigo retornado pelo loader. Preserva title, description, canonical, noindex e 404; homologação integral obrigatória."
         }
       ]
     },
     "src/routes/procedimentos.$slug.tsx": {
       "before": "c0a27b2c752e944f931f3049088cf320",
-      "after": "0b91d63ad1b44b105e5a784cfa6f6679",
+      "after": "e5eb9ba850d844b8d866b0c0b7c16105",
       "note": "Metadados SSR específicos adicionados; política noindex preservada.",
       "revisions": [
         {
@@ -87,13 +181,29 @@
           "after": "0b91d63ad1b44b105e5a784cfa6f6679",
           "intervention": "INT-2026-10-27-002",
           "reason": "Procedimentos reutiliza loader de artigo no servidor e metadata leve; canonical hidratado acompanha o path real."
+        },
+        {
+          "sourceCommit": "657e45e46b9426bbd75470e953b8c24aa99f43cf",
+          "before": "0b91d63ad1b44b105e5a784cfa6f6679",
+          "after": "e5eb9ba850d844b8d866b0c0b7c16105",
+          "intervention": "PR-86",
+          "reason": "Carregar índice editorial apenas na rota e derivar head dos mesmos campos do artigo retornado pelo loader. Preserva title, description, canonical, noindex e 404; homologação integral obrigatória."
         }
       ]
     },
     "src/routes/servicos.$servico.$cidade.tsx": {
       "before": "e81544902e3ff7f8c5de8b67434baaa4",
-      "after": "c40fd5bc3651fcd87a4536a639a38903",
-      "note": "Título e descrição específicos para serviço/cidade no fallback dinâmico."
+      "after": "f0e17ce3b8aab5cfb8a45573754c530e",
+      "note": "Título e descrição específicos para serviço/cidade no fallback dinâmico.",
+      "revisions": [
+        {
+          "sourceCommit": "ae4e56439b343c946fda45688299c6d37ffca78a",
+          "before": "c40fd5bc3651fcd87a4536a639a38903",
+          "after": "f0e17ce3b8aab5cfb8a45573754c530e",
+          "intervention": "PR-86",
+          "reason": "Carregar catálogo sob demanda, preservando metadados, política de indexação, redirects e 404. Build e 13 E2E aprovados na auditoria 46199257615; selo histórico intacto, homologação completa continua obrigatória."
+        }
+      ]
     },
     "src/routes/servicos.suporte-tecnico-empresarial.tsx": {
       "before": "1d57ac8b0f472fb5f783a76d0a5ea04d",
@@ -113,6 +223,523 @@
           "reason": "Garantir robots noindex,follow e canonical já na resposta HTTP de /empresas, em paridade com PageSEO após hidratação. Nenhuma nova URL indexável, CTA ou conteúdo público alterado."
         }
       ]
+    },
+    "src/routes/blog.$slug.tsx": {
+      "before": "5f10256448b6d02775b58eab78791846",
+      "after": "3636565f59d71d473535e6cabaf327c1",
+      "note": "PR-86 · 28/11/2026 · CI 46168821377: 20 aliases históricos do blog retornavam 404 antes da resolução da matriz canônica. Redirecionamento 301 apenas para destinos declarados em redirectMatrix.ts, mantendo a query de origem, o fail-closed editorial para todos os slugs desconhecidos e a metadata dos artigos já aprovados. Nenhuma nova página indexável, conteúdo, preço ou regra editorial. Selo histórico intacto; revisão do novo HEAD depende do CI e QA."
+    },
+    "src/routes/seja-parceiro.tsx": {
+      "before": "5ab61cee81abced3b9c0fadb2bcc69f2",
+      "after": "18d3c2eae08a4a81aa3c4863a68c860a",
+      "note": "PR-86 · 28/11/2026 · CI 46174202814: restauração pontual de metadata SSR em paridade com a rota existente; canonical para o destino existente da matriz, sem mudança de política de indexação ou conteúdo. Selo histórico intacto; validação pelo CI automático."
+    },
+    "src/routes/politica-de-privacidade.tsx": {
+      "before": "8590e083bd11dcf71bfbbd1b19a277fd",
+      "after": "6d8b75fd4c43471a484dc4525cb3451a",
+      "note": "PR-86 · 28/11/2026 · CI 46174202814: restauração pontual de metadata SSR em paridade com a rota existente; canonical para o destino existente da matriz, sem mudança de política de indexação ou conteúdo. Selo histórico intacto; validação pelo CI automático."
+    },
+    "src/routes/precos-e-politicas.tsx": {
+      "before": "d69879768333d57fd3b1f3abe6a90722",
+      "after": "778f7982ce382bd47bf2a15c95c6c5ad",
+      "note": "PR-86 · 28/11/2026 · CI 46174202814: restauração pontual de metadata SSR em paridade com a rota existente; WebPage desta página, sem reuso da entidade Home; preços, termos e bloco gerado preservados. Selo histórico intacto; validação pelo CI automático."
+    },
+    "src/components/funnel/LocalidadeInput.tsx": {
+      "before": "417f593c271711fa4a9ad55510eb28e1",
+      "after": "512d3593b527213c5f0fd2fef66b23df",
+      "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Busca manual com sugestões de catálogo, acentos, teclado e foco; mantém campo livre, CEP, rótulo canônico e contexto confirmado. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
+      "review": {
+        "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
+        "freezeArtifact": 15294867551,
+        "ciRun": 46222474218,
+        "lighthouseRun": 46222474215,
+        "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD."
+      }
+    },
+    "src/components/WhatsAppFunnel.tsx": {
+      "before": "f8ed697875ff3c3dcb3d308e5e00b20a",
+      "after": "3c46764f948c56b0d50d4b828bad148b",
+      "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Escape fecha apenas as sugestões; imports explícitos de ícones mantêm catálogo e fallback, sem alterar preços, analytics, consentimento ou envio. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
+      "review": {
+        "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
+        "freezeArtifact": 15294867551,
+        "ciRun": 46222474218,
+        "lighthouseRun": 46222474215,
+        "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD."
+      },
+      "revisions": [
+        {
+          "sourceCommit": "3ffc1f4ca777afbcee168e1d854c90d58754eb4e",
+          "before": "92344058507711b829328ca48d051a80",
+          "after": "3c46764f948c56b0d50d4b828bad148b",
+          "intervention": "PR-86",
+          "reason": "Revisão exata do delta: preservar timer pendente durante cliques repetidos e liberar referência ao completar; regressão reproduzida antes, 3/3 E2E após (390/768/1440), TypeScript e build aprovados. Sem mudança de conteúdo, SEO, catálogo, consentimento ou envio; freeze global e LCP ainda exigem validação CI."
+        }
+      ]
+    },
+    "src/components/funnel/equipmentIcons.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "716dafa82c875b290fd9ce118f0d22da",
+      "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Mapeia somente os oito ícones do catálogo, com fallback HelpCircle. Testes de identidade e cobertura aprovados. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
+      "review": {
+        "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
+        "freezeArtifact": 15294867551,
+        "ciRun": 46222474218,
+        "lighthouseRun": 46222474215,
+        "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD.",
+        "absence": "Arquivo ausente no selo; before é omitido deliberadamente para a comparação exata de ausência do gate existente."
+      }
+    },
+    "src/lib/localidade-filter.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "e2efffb899afb03fc88190b572c268c2",
+      "note": "PR-86 · revisão individual 29/11/2026 do candidato 32557872708649a2f30680e08b0864347bfb5f29. Ranking acento-insensível, limite de sugestões e identificação cidade/bairro/PR apenas em rótulos confirmados; nenhuma nova base. Selo histórico e D0/D7 intactos; sem declaração de implantação.",
+      "review": {
+        "sourceCommit": "32557872708649a2f30680e08b0864347bfb5f29",
+        "freezeArtifact": 15294867551,
+        "ciRun": 46222474218,
+        "lighthouseRun": 46222474215,
+        "qa": "679/679 Vitest, build e 3/3 E2E localidade (390/768/1440); 14/14 E2E direcionados. Freeze global e LCP seguem em HOLD.",
+        "absence": "Arquivo ausente no selo; before é omitido deliberadamente para a comparação exata de ausência do gate existente."
+      }
+    },
+    "src/pages/Contato.tsx": {
+      "before": "ed9a79e3c7b68f31b22ff02a0b2696b4",
+      "after": "c174efe0cac6855b6b87f47e113e5ab7",
+      "note": "PR-86 · revisão individual 29/11/2026. Delta integral desde o selo é apenas orientação de preparo da solicitação, triagem e proteção de dados pessoais. Nenhuma alteração de CTA, preço, contato ou regra de indexação. Blobs da main e do selo idênticos; candidato coincide com a5909cd.",
+      "review": {
+        "sourceCommit": "a5909cdda4f82238a5992786947653591e604fb6",
+        "reviewedSourceCommit": "ae10c3c93c872ad87867b46a2e270155d234e1cd",
+        "freezeArtifact": 15299541448,
+        "originalityArtifact": 15299680598,
+        "ciRun": 46233513088,
+        "qa": "682/682 Vitest, build compilado, originalidade 130/130 (0 bloqueios, 0 pares acima do teto), coortes 91/29/10. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/servico-bairro/wifiTvBairroData.ts": {
+      "before": "d0fc5786650f9d1e156973826354a8dd",
+      "after": "75d9a2bcb69238a8ab9c486b22adb5b4",
+      "note": "PR-86 · revisão individual 29/11/2026. Delta integral desde o selo distingue narrativa Wi-Fi e TV só no Jardim das Américas; fallback original preservado para as outras localidades. Sem alteração de preço, indexable, slug, FAQ ou CTA. Blobs da main e selo idênticos; candidato coincide com a5909cd.",
+      "review": {
+        "sourceCommit": "a5909cdda4f82238a5992786947653591e604fb6",
+        "reviewedSourceCommit": "ae10c3c93c872ad87867b46a2e270155d234e1cd",
+        "freezeArtifact": 15299541448,
+        "originalityArtifact": 15299680598,
+        "ciRun": 46233513088,
+        "qa": "682/682 Vitest, build compilado, originalidade 130/130 (0 bloqueios, 0 pares acima do teto), coortes 91/29/10. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/BlocoInteligencia.tsx": {
+      "before": "ed4e6a08e33b240a105f39ffd50ee489",
+      "after": "5a7fdd4c09082f1f7481adad0ccf6812",
+      "note": "PR-86 · revisão individual 29/11/2026. Substituição semântica div→figure e crédito da foto existente; dimensões, texto e links preservados. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/EeatProofsSection.tsx": {
+      "before": "81e148afcda4b0869eb127650876badf",
+      "after": "ddb3a82dd63fb8d9202a0c75c7d8126d",
+      "note": "PR-86 · revisão individual 29/11/2026. Ajuste de descrição padrão para compromisso verificável, sem nota, depoimento, novo claim ou alteração operacional. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/LicensedPhotoCaption.tsx": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "4cf46eba29bdb65371168088a4b97987",
+      "note": "PR-86 · revisão individual 29/11/2026. Novo figcaption compartilhado; crédito somente para hosts licenciados exatos, preserva legenda opcional, links de licença com noopener/noreferrer; utiliza contrato existente. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD.",
+        "absence": "Ausente no selo e na main exata; before omitido deliberadamente."
+      }
+    },
+    "src/components/PageHero.tsx": {
+      "before": "c9723b1568f41239f0a81c079d5414b5",
+      "after": "1e915a020581754c7dcc12067f18c002",
+      "note": "PR-86 · revisão individual 29/11/2026. Agrupa foto existente em figure e acrescenta crédito; hero, CTA, preço, alt e imagem intactos. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/RealImageSection.tsx": {
+      "before": "e798d7129118cd8e696e6cb8c388d4f8",
+      "after": "b9991de7f5befa1454d4e5f6806ed5ad",
+      "note": "PR-86 · revisão individual 29/11/2026. Reutiliza legenda e crédito em todas as figuras; mantém fotos, textos de legenda, tamanhos e lazy loading existentes. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/DiagnosticoTecnico.tsx": {
+      "before": "58680d591005883e052cf55445fe1590",
+      "after": "597646da8bb421c619d6e4fc2745dcba",
+      "note": "PR-86 · revisão individual 29/11/2026. Apenas figure e crédito da foto existente; sem alteração do conteúdo, CTA ou preço. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/EquipamentosAtendidos.tsx": {
+      "before": "5a8234ca59d068baa1429fa9516da347",
+      "after": "34e6cb2cce8368fb30f74e91ac6dd01c",
+      "note": "PR-86 · revisão individual 29/11/2026. Apenas figure e crédito da foto existente; catálogo, CTA e preços intactos. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/QuandoNaoCompensa.tsx": {
+      "before": "d060a7736a4559c2846e29f9e3c4f123",
+      "after": "152ef69798191467cb66b765bcf9c9a1",
+      "note": "PR-86 · revisão individual 29/11/2026. Apenas figure e crédito da foto existente; critérios, conteúdo e CTA intactos. Selo histórico e coortes preservados; não autoriza publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "qa": "Build, unidade/integração, claims, alt text, privacidade EXIF/GPS, licenças e créditos, paridade de FAQ, coortes aprovados; Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/LocalFAQSection.tsx": {
+      "before": "f3ca374aee30a7c79f28f48d6008ec08",
+      "after": "aaa8b4c2b5d3d3efeb6b9b791916889e",
+      "note": "PR-86 · revisão individual 29/11/2026. Força montagem das respostas já existentes para paridade SSR, não muda pergunta, resposta ou seleção. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/components/ui/accordion.tsx": {
+      "before": "9587b5ca80cf0aa68bc2a4e6baacebbe",
+      "after": "b11c9b90492a8f257cb228e37ad9a164",
+      "note": "PR-86 · revisão individual 29/11/2026. Mantém conteúdo fechado oculto e interação aberta; forceMount opt-in, reduced-motion e comportamento padrão preservados. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/lib/categoryLocalContent.ts": {
+      "before": "424f6557a913ffafb329efe17cfe9975",
+      "after": "72b6141fe9c022cbf0847dd17b768d08",
+      "note": "PR-86 · revisão individual 29/11/2026. Helper de trilha compartilhado sem mudança de taxonomia, preço, FAQ ou conteúdo da categoria. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/lib/cidadesData.ts": {
+      "before": "beb0bf06284c0c9c64feafbd3f8751ca",
+      "after": "25aba27ec90de2f33a455e75627e39ee",
+      "note": "PR-86 · revisão individual 29/11/2026. Troca as listas de FAQ inline pela fonte única; comparação integral executada comprova 11 cidades, 56 perguntas/respostas e 8 serviços idênticos. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/lib/cidadesFaqs.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "30d2b40d369a5d69ce6f2336049daef1",
+      "note": "PR-86 · revisão individual 29/11/2026. Nova fonte única das FAQ de cidade; conteúdo e ordem idênticos aos da main (56 pares). Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD.",
+        "absence": "Ausente no selo e na main exata; before omitido deliberadamente."
+      }
+    },
+    "src/lib/seo/routeHead.ts": {
+      "before": "bac070baac3a4ea0726b8cc912038eef",
+      "after": "b6a0437987838e420c2c9f97dbd429c5",
+      "note": "PR-86 · revisão individual 29/11/2026. Aceita breadcrumb explícito e usa fonte única de FAQ de cidades; preservar canonical, metadados, robots e esquema padrão. Comparação integral de conteúdo de cidade e gates SSR aprovados. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/ComoFunciona.tsx": {
+      "before": "e1b9a61c50b738f134dd3f68bafb4c42",
+      "after": "391d1e8154458ac6095647cbb6cd07d7",
+      "note": "PR-86 · revisão individual 29/11/2026. Crédito da foto existente e montagem da FAQ já exibida, sem alteração de perguntas, respostas, regras comerciais ou CTA. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/FAQ.tsx": {
+      "before": "d7311bc41a8d6e95e9f6d0999bb56308",
+      "after": "ff8f5d886e614adaf679d3eb4f62704e",
+      "note": "PR-86 · revisão individual 29/11/2026. Introdução editorial orienta busca por tema e diagnóstico, sem claims, preço ou regra nova. forceMount conserva conteúdo de perguntas e respostas. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/hubs/CategoryLocalTemplate.tsx": {
+      "before": "57bceadecf1a7fe4060b31965dfcdf43",
+      "after": "a9c340cd3fa23d81558778f44925a386",
+      "note": "PR-86 · revisão individual 29/11/2026. Trilha visível e head SSR têm única fonte; remove FAQ duplicada do Helmet, mantendo 380 pares nas 76 rotas. Noindex, conteúdo, links e preços preservados. Selo histórico e coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15314171662,
+        "ciRun": 46270063302,
+        "revalidationRun": 46272502289,
+        "qa": "Build e unidade/integração aprovados no CI 46270063302. Paridade real de 1.149 perguntas em 180 FAQPages, incluindo 76 rotas localizadas SSR, BreadcrumbList e licenças aprovados; revalidação dos gates FAQ/Breadcrumb no CI 46272502289. Comparação direta 11 cidades/56 FAQ/8 serviços. Freeze global e LCP continuam em HOLD."
+      }
+    },
+    "src/pages/ColetaEntrega.tsx": {
+      "before": "7ba2c0ce5375d2edcce82f8974cffe21",
+      "after": "70bddea761f7c1c18c62fd1b5a204ab0",
+      "note": "PR-86 · revisão individual 29/11/2026. Crédito da fotografia e montagem das FAQ existentes; Offer/PriceSpecification deixa de repetir números históricos e passa a usar COLETA_TAXA_MINIMA (299,99) e DIAGNOSTICO_VALOR (99,99) da fonte canônica coletaConfig.ts, idêntica na main e no candidato. Texto e preço visível já usavam a mesma fonte; nenhuma alteração na política comercial. Selo/coortes preservados; sem autorização de publicação.",
+      "review": {
+        "sourceCommit": "70145894b3bb982347d91a4459189dfa3ae0df59",
+        "reviewedSourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "freezeArtifact": 15315566385,
+        "ciRun": 46272502289,
+        "qa": "Markup de preço, paridade FAQ, licenças/créditos, originalidade e coortes aprovados. Blob coletaConfig.ts idêntico f6aae0d686c599a02c59ae453b89fbc67c4026e5; Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/DobradicaNotebookQuebrada.tsx": {
+      "before": "d0141fd1cb0a08cec2e5a1b95264c482",
+      "after": "8ee0dccca9eb400653590e7e2268d7a5",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar”, preservando orientação de não forçar a tampa. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/HdNaoReconhecido.tsx": {
+      "before": "b4fa1e935215bbb0933f8992ed01ca92",
+      "after": "ecbbe01da055b0ff8ade4384f797a447",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Três ajustes editoriais: diagnóstico não presume causa física, presença na BIOS não garante arquivos acessíveis e hipótese de falha do SSD é condicional. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/MonitorSemSinal.tsx": {
+      "before": "8d382927506174fc66d7a18e565882e8",
+      "after": "488186cd03967c9f636a58da736735e0",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar”, preservando advertência sobre conector com pino torto. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/TelaAzulWindows.tsx": {
+      "before": "e51257b3a8ddc05bac0d5d184ef96fee",
+      "after": "bae4bba047108d10cddcbdabfb5e7dec",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar”, preservando advertência sobre atualização de BIOS sem confirmar modelo. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/TouchpadNaoFunciona.tsx": {
+      "before": "0124b7e933de5179631f466870332ec5",
+      "after": "0b32dab60ac7d21746236a2a2834d0f5",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar” na legenda da foto, sem alterar foto ou descrição técnica. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/pages/problemas/WebcamNaoFunciona.tsx": {
+      "before": "1edaeb867f6e0cacb98303f6a543396a",
+      "after": "23c664710b827d1ba8476865ca1d8a0c",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Correção textual de “ffechar valor” para “forçar”, preservando orientação de não forçar a moldura. Sem mudança de CTA, preço, metadata, coorte ou regra de atendimento.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Blobs da main e candidato idênticos; diff integral desde selo e os hashes do CI conferidos; originalidade 130/130, paridade 1:1 e coortes 91/29/10 passaram. Freeze global e LCP permanecem em HOLD."
+      }
+    },
+    "src/routes/servicos.conserto-impressora-3d.tsx": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "c59dff572f48f8e8c7f12ce7c001ebf4",
+      "note": "R21 · revisão da rota 3D pública SHALLOW já existente na main. Único delta do candidato: loader dinâmico do mesmo catálogo e fallback noindex. Argumentos de head SSR, conteúdo, FAQ, coleta/entrega, mínimo R$ 500,00, peças não inclusas, status SHALLOW e condição de prova visual preservados. Não promove indexação.",
+      "review": {
+        "sourceCommit": "cc40ae48ab21f63c0c3a726ac09b2fe85825823e",
+        "comparisonBase": "ef83e3c6ed53d600feffd158d2699b990bcf2aa8",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15315224110,
+        "ciRun": 46274121382,
+        "qa": "Mesmo blob de servicosCore, enrichmentStatus e triageConfig na main e candidato; teste isolado do loader com catálogo exato comparou argumentos de head, fallback e SHALLOW; build SSR, originalidade, FAQ e coortes passaram (não equivale a novo E2E/produção).",
+        "absence": "Ausente no selo; já existente em main; before omitido deliberadamente."
+      }
+    },
+    "src/lib/gtagDeferredLoader.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "ad8b3e2467be2b674f63beebf1ae81d1",
+      "note": "R21: módulo adicionado para carregar SDK Google somente após primeiro input, load + 1s ou deadline de 2,5s. Não altera bootstrap/configuração e preserva fila; sem duplicação em teste isolado. A mudança é candidata, não prova melhoria Lighthouse.",
+      "review": {
+        "sourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "candidateCommit": "1959d927b772d2c9aa2bf7e2b203c7c75c233cad",
+        "freezeArtifact": 15316437603,
+        "ciRun": 46276460093,
+        "qa": "Diff integral do root preserva Consent Mode v2, defaults e atualização LGPD, IDs/configs, metadata, lock de rotas, links e demais scripts. VM do bootstrap exato: default denied, grant salvo, fila wa_click, load + 1000 ms, pointer/touch/keydown, deadline 2500 ms, readyState complete, script preexistente, limpeza e deduplicação. Fixture fail-closed 3/3. Não constitui homologação de analytics real, desempenho ou publicação; LH 3536–3579 ms permanece HOLD.",
+        "absence": "Ausente no selo; adição revisada do candidato, before omitido deliberadamente."
+      }
+    },
+    "src/lib/__tests__/gtagDeferredLoader.test.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "ad2c76d028fc768b554bad6e9929bfd4",
+      "note": "R21: teste isolado do loader adicionado no mesmo commit; cobertura de consentimento enfileirado, interação, deadline, readyState e deduplicação; não integra bundle runtime.",
+      "review": {
+        "sourceCommit": "119f09cd55493075d397679423579cc0d98bc3c6",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "candidateCommit": "1959d927b772d2c9aa2bf7e2b203c7c75c233cad",
+        "freezeArtifact": 15316437603,
+        "ciRun": 46276460093,
+        "qa": "Diff integral do root preserva Consent Mode v2, defaults e atualização LGPD, IDs/configs, metadata, lock de rotas, links e demais scripts. VM do bootstrap exato: default denied, grant salvo, fila wa_click, load + 1000 ms, pointer/touch/keydown, deadline 2500 ms, readyState complete, script preexistente, limpeza e deduplicação. Fixture fail-closed 3/3. Não constitui homologação de analytics real, desempenho ou publicação; LH 3536–3579 ms permanece HOLD.",
+        "absence": "Ausente no selo; adição revisada do candidato, before omitido deliberadamente."
+      }
+    },
+    "src/components/bairro/BairroLocalLayout.tsx": {
+      "before": "6657ed81ca0caddfa0608de30b1a7a37",
+      "after": "41edde02aa03c5abcd1636d1acfb7a0a",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Adição isolada de interlink local já presente na main: componente recebe slug/nome existentes e aponta para serviços, vizinhos da região (até oito, excluindo bairro atual) e hub /areas-atendidas. Nenhum dado de preço, CTA, schema ou metadado é modificado neste arquivo.",
+      "review": {
+        "sourceCommit": "02947ff6c8377fe0d558724ad40ca9bc12e62661",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15322670272,
+        "ciRun": 46289824565,
+        "qa": "Blobs idênticos entre main e candidato e hashes do relatório CI conferidos. Diff desde o selo e uso no template revisados; unidade e integração do candidato aprovadas. Interlink existente e catálogo de regiões têm blobs iguais em main/candidato. Não aprova publicação ou novo conteúdo/alterações de coorte; Freeze global, E2E e LCP seguem HOLD."
+      }
+    },
+    "src/components/bairro/DicasLocaisList.tsx": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "50f641e93d19121c45bffa6d15f8282f",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Componente de apresentação existente na main, sem efeitos, URLs, CTA ou alteração de dados. Renderiza strings fornecidas pelo template em lista semântica e ícone decorativo; teste dedicado cobre lista/texto.",
+      "review": {
+        "sourceCommit": "02947ff6c8377fe0d558724ad40ca9bc12e62661",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15322670272,
+        "ciRun": 46289824565,
+        "qa": "Blobs idênticos entre main e candidato e hashes do relatório CI conferidos. Diff desde o selo e uso no template revisados; unidade e integração do candidato aprovadas. Interlink existente e catálogo de regiões têm blobs iguais em main/candidato. Não aprova publicação ou novo conteúdo/alterações de coorte; Freeze global, E2E e LCP seguem HOLD.",
+        "absence": "Ausente no selo; já existente em main; before omitido deliberadamente."
+      }
+    },
+    "src/lib/bairroDataSchema.ts": {
+      "beforeState": "ABSENT_AT_FREEZE",
+      "after": "0096f94b895b4fdb2f114dc2cc612fd6",
+      "note": "R21 · revisão individual de delta herdado, 29/11/2026. Validador Zod existente na main, sem conteúdo comercial, URLs, coorte ou I/O; campos de bairro e metadados são validados como texto e dicas opcionais como lista de strings não vazias. Testes dedicados validam dados completos e rejeitam dicas não textuais; enriquecimento utiliza dados fornecidos.",
+      "review": {
+        "sourceCommit": "02947ff6c8377fe0d558724ad40ca9bc12e62661",
+        "comparisonBase": "a950bf91a1f29a050ff7c3a09be12433b72568c7",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15322670272,
+        "ciRun": 46289824565,
+        "qa": "Blobs idênticos entre main e candidato e hashes do relatório CI conferidos. Diff desde o selo e uso no template revisados; unidade e integração do candidato aprovadas. Interlink existente e catálogo de regiões têm blobs iguais em main/candidato. Não aprova publicação ou novo conteúdo/alterações de coorte; Freeze global, E2E e LCP seguem HOLD.",
+        "absence": "Ausente no selo; já existente em main; before omitido deliberadamente."
+      }
+    },
+    "src/components/cidade/CidadeLandingLayout.tsx": {
+      "before": "34fe1c489e508f6076de85d71abab86f",
+      "after": "df8fffd5310b3944ac8b0c5072fd341d",
+      "note": "R21 · revisão individual de interligação territorial já integrada à main. O delta desde o selo acrescenta quatro destinos de diagnóstico e até seis páginas de cidades já cadastradas (exclui a própria cidade). Sem mudança de CTA, preço, schema, canonical, modalidade, coorte, identidade ou fonte de dados comercial.",
+      "review": {
+        "sourceCommit": "b1d79bffc8547f6adffc632bd49d0515f8ef1c47",
+        "comparisonBase": "738b27743c38810640d2d29433668961660361c6",
+        "candidateCommit": "a394de57a7e79cba1d771a5b3870e2a84d1b5ff6",
+        "sealedCommit": "fe63d291322eb8901189abec30384c0d3d921c47",
+        "freezeArtifact": 15327418204,
+        "ciRun": 46303563303,
+        "qa": "Hash pré-commit igual ao selo; blob pós-commit idêntico à main e candidato, diff integral limitado ao interlink, 11 slugs de cidades iguais na main/candidato. 15/15 rotas existentes e declaradas com caminho exato sem redirect. Interlink local, E-E-A-T em 40 páginas e orphan-trend sem regressão aprovados no CI citado. Nenhuma alteração de runtime nesta revisão. Não constitui aprovação de E2E, LCP, Freeze global ou produção."
+      }
     }
   }
 }
